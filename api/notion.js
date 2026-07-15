@@ -7,7 +7,7 @@
 //   NOTION_TIMEOUT_MS     – optional (default 8000 ms)
 //   NOTION_MAX_RETRIES    – optional (default 2)
 
-const DB_ID = '4e63fb61-bdc0-4a59-a3b0-dee594fd7882';
+const DB_ID = '73f3f26d-035e-4b16-a022-247cadd35d82'; // Neue Produktstamm DB
 const NOTION_VERSION = '2022-06-28';
 
 // ── Config ──────────────────────────────────────────────────────────────────
