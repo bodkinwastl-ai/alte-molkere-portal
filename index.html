@@ -111,24 +111,231 @@ label{font-size:11px;color:var(--mu);font-weight:600;text-transform:uppercase;le
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const CC={"01 Getränke":"#e0f0ff","02 Verkostung":"#ede9f6","03 Flaschen":"#fbe8d8","Antipasti":"#fff5d6","Bohnen":"#e6ddd0","Dolce":"#fde8ec","Formaggio":"#f0eeeb","Öl":"#f5f5d0","Pasta":"#fde8d8","Pesto":"#dff0e8","Salami":"#fde0e0","Specials":"#e8e0f5","Sugo":"#fde0e0","Zubehör":"#eeeeee","Gutscheine":"#e0f5e0","Sonstige":"#f0f0f0"};
-const BASE=[{"name": "Aceto Balsamico di Modena IGP 500ml", "vk": 5.9, "kat": "Öl", "sku": "", "lager": 7, "sid": "adeb7d4c-3113-4130-a6bc-37f10cf31c76", "mwst": 0.2}, {"name": "Affogato", "vk": 5.5, "kat": "01 Getränke", "sku": "5004", "lager": 100, "sid": "141d439a-5126-4b6d-a21f-84017fed5257", "mwst": 0.2}, {"name": "AlpsCoffee Bio Natura 250g", "vk": 6.9, "kat": "Bohnen", "sku": "4007460043413", "lager": 0, "sid": "39fd8846-b2fd-4688-9d53-2eb5cc88a5f1", "mwst": 0.2}, {"name": "AlpsCoffee Espresso Bar 1000g", "vk": 30.5, "kat": "Bohnen", "sku": "", "lager": 6, "sid": "5cf17f36-834a-47cc-9dce-e13f5b662565", "mwst": 0.2}, {"name": "AlpsCoffee Espresso Bio Organico 1000g", "vk": 35.8, "kat": "Bohnen", "sku": "4007460019203", "lager": 0, "sid": "b4fdd138-24e2-4127-9a3e-a7434ba674e4", "mwst": 0.2}, {"name": "AlpsCoffee Espresso Decaffeinato 250g gemahlen", "vk": 9.0, "kat": "Bohnen", "sku": "6037-3", "lager": 0, "sid": "c38d0246-656e-4e7a-95f4-707157462f5c", "mwst": 0.2}, {"name": "AlpsCoffee Espresso Decaffeinato 500g", "vk": 18.6, "kat": "Bohnen", "sku": "4007460021602", "lager": 0, "sid": "20a55a5b-b1a2-45dc-8b37-721de3654c96", "mwst": 0.2}, {"name": "AlpsCoffee Harmonie 250g", "vk": 8.6, "kat": "Bohnen", "sku": "6094", "lager": 0, "sid": "0ec0d076-ec57-48af-bee1-97d98e1f5d08", "mwst": 0.2}, {"name": "Appassimento Rotwein", "vk": 9.6, "kat": "03 Flaschen", "sku": "8002053035925", "lager": 3, "sid": "2a1e0486-7fec-4853-a7f6-a0c83d1406ed", "mwst": 0.2}, {"name": "Belegtes Brot", "vk": 4.5, "kat": "02 Verkostung", "sku": "", "lager": 92, "sid": "3f830248-adc2-40b6-a225-4bdc7061c0df", "mwst": 0.1}, {"name": "BioLimo Divers", "vk": 3.5, "kat": "01 Getränke", "sku": "5010", "lager": -6, "sid": "7732e253-c75f-4932-bee7-e9aab445bf07", "mwst": 0.2}, {"name": "Blaser Cafe - Classic 1000g", "vk": 25.9, "kat": "Bohnen", "sku": "1508454", "lager": 0, "sid": "60e23d71-b6cd-4113-b09f-9b8b6d92f455", "mwst": 0.2}, {"name": "Blaser Cafe - Lilla e Rose 1000g", "vk": 25.9, "kat": "Bohnen", "sku": "6030", "lager": 0, "sid": "ebd63764-b809-4298-a849-b3fd2a6ec4c3", "mwst": 0.2}, {"name": "Blaser Cafe - Marone 1000g", "vk": 22.9, "kat": "Bohnen", "sku": "6030-1", "lager": 0, "sid": "c7f1b10a-ca1e-46f9-bba1-2a24f259cd6d", "mwst": 0.2}, {"name": "Borgo Molino Motivo Oro", "vk": 12.9, "kat": "03 Flaschen", "sku": "8002053035925", "lager": 2, "sid": "c1c9ccdb-3b55-4137-a4ac-c324921500db", "mwst": 0.2}, {"name": "Borgo Molino Motivo Rose", "vk": 12.9, "kat": "03 Flaschen", "sku": "8002053035925", "lager": 20, "sid": "951fe73d-91ec-4374-be86-17e50863c974", "mwst": 0.2}, {"name": "Brotkorb", "vk": 5.0, "kat": "02 Verkostung", "sku": "", "lager": 97, "sid": "5eca32c0-78d7-490b-b2bc-706d46ccc8fd", "mwst": 0.1}, {"name": "Burrata di Bufala", "vk": 5.9, "kat": "Formaggio", "sku": "", "lager": 0, "sid": "110e498c-cca2-4271-9a59-7f02dcd2f4c6", "mwst": 0.1}, {"name": "Cagliari CremEspresso 1000g", "vk": 21.9, "kat": "Bohnen", "sku": "8004413000703", "lager": 0, "sid": "da8093d7-97b6-4f47-ad62-6da66217d62e", "mwst": 0.2}, {"name": "Cagliari Gran Rossa", "vk": 25.9, "kat": "Bohnen", "sku": "6093", "lager": 1, "sid": "bc735842-7d73-4b92-aa6a-2ebc6eb83614", "mwst": 0.2}, {"name": "Canella Brut 47 Prosecco", "vk": 8.9, "kat": "03 Flaschen", "sku": "8006233101356", "lager": 0, "sid": "07d81de1-8d3c-4baa-8938-56d80c3394c8", "mwst": 0.2}, {"name": "Canella Prosecco Superiore DOCG 200ml", "vk": 3.5, "kat": "03 Flaschen", "sku": "80062331014790", "lager": 0, "sid": "b879e755-ad30-4e6b-acbe-c20ffead65cd", "mwst": 0.2}, {"name": "Canephora Crema 1000g", "vk": 25.9, "kat": "Bohnen", "sku": "1001", "lager": 150, "sid": "e4cf0575-b727-468d-a016-54aee67a1393", "mwst": 0.2}, {"name": "Canephora Crema 1000g B2B", "vk": 22.7, "kat": "Bohnen", "sku": "1001-1", "lager": 0, "sid": "6eae21c1-ddc2-4d87-917a-a9ce41bd1216", "mwst": 0.2}, {"name": "Cappuccino", "vk": 4.5, "kat": "01 Getränke", "sku": "5002", "lager": 98, "sid": "8b3dd24c-c6d1-43d2-a824-86ae1d8c556c", "mwst": 0.2}, {"name": "Chemex Filter für 6-10 Tassen Karaffe", "vk": 12.9, "kat": "Zubehör", "sku": "", "lager": 10, "sid": "8191af73-31e6-4ec6-9c02-48e697bc41be", "mwst": 0.2}, {"name": "Chemex Natur Filter für 6-10 Tassen Karaffe", "vk": 12.9, "kat": "Zubehör", "sku": "28068001050", "lager": 10, "sid": "586fef30-960e-4dbb-bd96-01b89997eb06", "mwst": 0.2}, {"name": "Combo Special", "vk": 10.0, "kat": "02 Verkostung", "sku": "", "lager": 99, "sid": "0be83cef-f64c-431f-8e88-4bd7eee98693", "mwst": 0.1}, {"name": "Crodino Plus", "vk": 7.5, "kat": "01 Getränke", "sku": "", "lager": 98, "sid": "e305c97d-ff8e-4a71-87e8-84b21bf1e46b", "mwst": 0.1}, {"name": "Crodino Pur", "vk": 4.9, "kat": "01 Getränke", "sku": "5009", "lager": 100, "sid": "08d48015-2d90-4cd1-8dc4-07643f4eea5c", "mwst": 0.2}, {"name": "Dead or Alive No3 1000g", "vk": 24.9, "kat": "Bohnen", "sku": "6232", "lager": 0, "sid": "5379b7b2-895e-4316-9e76-f39a7aa867f1", "mwst": 0.2}, {"name": "Dead or Alive Quattro 1000g", "vk": 25.9, "kat": "Bohnen", "sku": "6229", "lager": 0, "sid": "96f809c9-51f1-4eaf-acdc-b3125d5356c1", "mwst": 0.2}, {"name": "Durch die Vitrine (1 Person)", "vk": 8.9, "kat": "02 Verkostung", "sku": "5013", "lager": 95, "sid": "9bd9446a-425d-4796-974a-e77d4ce43db4", "mwst": 0.1}, {"name": "Espresso", "vk": 2.0, "kat": "01 Getränke", "sku": "5000", "lager": 96, "sid": "d0cbd18e-cda3-4e31-bc8f-6290f3553665", "mwst": 0.2}, {"name": "Espresso Macchiato", "vk": 3.7, "kat": "01 Getränke", "sku": "5003", "lager": 100, "sid": "0d40aa2d-6401-4a5c-8ae7-062b803c3320", "mwst": 0.2}, {"name": "Filetti di Alici 140g", "vk": 6.6, "kat": "Antipasti", "sku": "", "lager": 0, "sid": "27c87d72-e9fe-4e6a-8781-2d072e0e31dd", "mwst": 0.2}, {"name": "Filetti di Alici 580g", "vk": 17.9, "kat": "Antipasti", "sku": "", "lager": 0, "sid": "b4fff280-9d08-40a5-a6be-b565e1a4aa33", "mwst": 0.2}, {"name": "Fritsch Wagram Grüner Veltliner", "vk": 7.9, "kat": "03 Flaschen", "sku": "9120011266521", "lager": 0, "sid": "b34b04b2-f5d9-488b-89ef-36498862d5f1", "mwst": 0.2}, {"name": "Frutree Orangenschale 125g", "vk": 3.9, "kat": "Dolce", "sku": "6288", "lager": 0, "sid": "31c0fe53-7d05-4daf-8d6f-cd0a139ee5c0", "mwst": 0.2}, {"name": "Geschenkgutschein - 10 Euro - AlteMolkerei", "vk": 10.0, "kat": "Gutscheine", "sku": "", "lager": 100, "sid": "e9f42100-5e39-4ff5-a69b-58b380eb2e22", "mwst": 0.0}, {"name": "Geschenkgutschein - 20 Euro - AlteMolkerei", "vk": 20.0, "kat": "Gutscheine", "sku": "", "lager": 100, "sid": "1791dcd7-bcb7-4e7c-9efe-a2ea76df33ce", "mwst": 0.0}, {"name": "Geschenkgutschein - 50 Euro - AlteMolkerei", "vk": 50.0, "kat": "Gutscheine", "sku": "", "lager": 100, "sid": "10f69d16-70ad-4e1a-ae85-70775c39f905", "mwst": 0.0}, {"name": "GinTonic", "vk": 7.5, "kat": "01 Getränke", "sku": "", "lager": 100, "sid": "03580423-71f9-4a8a-9090-a09a26de94eb", "mwst": 0.1}, {"name": "Grappa 4cl", "vk": 6.5, "kat": "01 Getränke", "sku": "", "lager": 97, "sid": "62d620e7-3e66-4a1c-8087-32ea0b423c8c", "mwst": 0.1}, {"name": "Gratien Meyer Cremant", "vk": 13.9, "kat": "03 Flaschen", "sku": "3113590000392", "lager": 0, "sid": "bb7e6279-5ce2-42fc-9000-bd22e3332111", "mwst": 0.2}, {"name": "Grissini Sarandrea", "vk": 6.6, "kat": "Antipasti", "sku": "6115", "lager": 0, "sid": "adb79dcb-3220-40e9-8877-a4991a3e13a6", "mwst": 0.2}, {"name": "Gulasch mit Brot", "vk": 7.0, "kat": "02 Verkostung", "sku": "", "lager": 100, "sid": "00bb8c33-0825-4b9e-b9cc-95501cc4ff08", "mwst": 0.1}, {"name": "Hausbrandt Espresso Trieste 1000g", "vk": 29.9, "kat": "Bohnen", "sku": "8006980157859-1", "lager": 1, "sid": "a7d0d74f-22d6-4c94-9997-14a7cca6bbcf", "mwst": 0.2}, {"name": "Hausbrandt Gourmet 1000g", "vk": 29.9, "kat": "Bohnen", "sku": "8006980156050", "lager": 2, "sid": "42526513-b34a-4784-9047-1baf58728ef0", "mwst": 0.2}, {"name": "Hausbrandt Nonnetti 1000g", "vk": 24.9, "kat": "Bohnen", "sku": "8006980152458", "lager": 0, "sid": "c2223ff1-31b8-4f2b-ad3f-b17b3290c190", "mwst": 0.2}, {"name": "Hausbrandt Superbar 1000g", "vk": 26.9, "kat": "Bohnen", "sku": "8006980157859-1-1", "lager": 3, "sid": "3d23b0b6-eb8a-446c-b28a-255ccfcf97b0", "mwst": 0.2}, {"name": "Henssler Teriyaki 240ml", "vk": 5.9, "kat": "Pesto", "sku": "", "lager": 0, "sid": "66de2403-cd13-4fdd-9a9c-375b1465ce8e", "mwst": 0.2}, {"name": "Herencia Schokolade - 70% mit Bananenchips", "vk": 3.5, "kat": "Dolce", "sku": "7862127930027", "lager": 0, "sid": "51bb6454-d756-49a9-b323-5720c7e1d39e", "mwst": 0.2}, {"name": "Holzapfel Grüner Veltliner Steinfeder", "vk": 12.0, "kat": "03 Flaschen", "sku": "36958", "lager": 3, "sid": "eb980900-cc13-4c9e-86c0-484a3ed95247", "mwst": 0.2}, {"name": "Holzapfel Rose Zweigelt Pink", "vk": 11.9, "kat": "03 Flaschen", "sku": "9120013580137", "lager": 0, "sid": "158ecf99-83de-43ce-8774-ce840b28277b", "mwst": 0.2}, {"name": "Jamek Grüner Veltliner Stein am Rain", "vk": 17.0, "kat": "03 Flaschen", "sku": "36958-1", "lager": 5, "sid": "83474f94-74f5-4d17-ae5e-74ca1686be90", "mwst": 0.2}, {"name": "Kaffeebohne Puccini 500g", "vk": 14.9, "kat": "Bohnen", "sku": "8006980157859-1-1-2", "lager": 5, "sid": "ae19e55a-b7bb-464c-86f3-84f0f03af6d6", "mwst": 0.2}, {"name": "Kaffeebohne Rigoletto 500g", "vk": 15.5, "kat": "Bohnen", "sku": "8006980157859-1-1-2-1-1-1", "lager": 0, "sid": "eae22559-3869-4e66-8eb6-09b4e8fa0699", "mwst": 0.2}, {"name": "Kaffeebohne Scarlatti 500g", "vk": 15.2, "kat": "Bohnen", "sku": "8006980157859-1-1-2-1", "lager": 0, "sid": "f559077c-7097-43e3-8969-350836378596", "mwst": 0.2}, {"name": "Kaffeebohne Verdi 500g", "vk": 14.0, "kat": "Bohnen", "sku": "8006980157859-1-1-2-1-1", "lager": 1, "sid": "1f4bae3a-35be-464c-9642-d66e6960941b", "mwst": 0.2}, {"name": "Kapern 290g klein", "vk": 5.9, "kat": "Antipasti", "sku": "8022354005700", "lager": 0, "sid": "de55d717-cda6-40ac-8526-dda0da878192", "mwst": 0.2}, {"name": "Kapern 540g - Groß", "vk": 7.9, "kat": "Antipasti", "sku": "8022354005700-1", "lager": 0, "sid": "9f49fda1-2f19-42b2-a4ef-62f8c45afd42", "mwst": 0.2}, {"name": "Kartäuserhof GV Kirchensteig", "vk": 12.7, "kat": "03 Flaschen", "sku": "9120011266521", "lager": 0, "sid": "7fc5cedc-27dc-41f0-a83c-b01e8b542fe1", "mwst": 0.2}, {"name": "Kartäuserhof GV Klaus", "vk": 17.5, "kat": "03 Flaschen", "sku": "9120011266521", "lager": 0, "sid": "5a7c02ea-ca53-4380-bc39-d789c562aebe", "mwst": 0.2}, {"name": "Kerschbaum Blaufränkisch 2018", "vk": 9.9, "kat": "03 Flaschen", "sku": "9120004812575", "lager": 5, "sid": "347d533f-c6ab-43a4-ad1f-582fd4ebe257", "mwst": 0.2}, {"name": "Kerschbaum Impressario", "vk": 33.0, "kat": "03 Flaschen", "sku": "9120004812575-1", "lager": 0, "sid": "42204738-cdb3-424c-814e-b0ac00125442", "mwst": 0.2}, {"name": "KostAchterl Rot", "vk": 4.5, "kat": "01 Getränke", "sku": "5020", "lager": 86, "sid": "0353947b-6c8f-451a-8a65-ca0bf2b38ac9", "mwst": 0.2}, {"name": "KostAchterl Weiss", "vk": 3.9, "kat": "01 Getränke", "sku": "5019", "lager": 89, "sid": "740364b0-4851-40e2-9683-dca4f5be4282", "mwst": 0.2}, {"name": "Käse Divers 100g", "vk": 3.0, "kat": "Formaggio", "sku": "", "lager": -2, "sid": "c92bb810-7d7e-4e38-800e-0d612bfeaabc", "mwst": 0.1}, {"name": "La Brasiliana Marfisa 1000g", "vk": 24.9, "kat": "Bohnen", "sku": "6071", "lager": 2, "sid": "1c2ff645-526b-4722-b83e-878a59cfcb79", "mwst": 0.2}, {"name": "La Giardiniera di Morgan 1000ml", "vk": 18.6, "kat": "Antipasti", "sku": "", "lager": 0, "sid": "c68a076b-f9b7-48b3-a5d2-79b9dbc103c2", "mwst": 0.2}, {"name": "Landlbirne Schokolade 63 Kakao", "vk": 5.4, "kat": "Dolce", "sku": "7868000927405-1-1", "lager": 3, "sid": "d034e6f6-b884-4652-a8ae-f3fc2a896373", "mwst": 0.2}, {"name": "Lillies Assorted Fudge 250g Dose", "vk": 10.9, "kat": "Dolce", "sku": "", "lager": 0, "sid": "889aed08-e230-46cd-94d1-d1e66b8beca6", "mwst": 0.2}, {"name": "LuCaffe Mamma Lucia", "vk": 20.9, "kat": "Bohnen", "sku": "8021103782572", "lager": 0, "sid": "e19055d9-165a-4267-8074-a4b0f9833ae2", "mwst": 0.2}, {"name": "Lungo", "vk": 2.0, "kat": "01 Getränke", "sku": "5001", "lager": -4, "sid": "983e17ff-3485-43b2-b7f1-6342183806d2", "mwst": 0.2}, {"name": "Maestro Cafe - Aroma Crema 1000g", "vk": 24.4, "kat": "Bohnen", "sku": "", "lager": 0, "sid": "5c333cb0-d15a-45b6-a295-79395df5ce8c", "mwst": 0.2}, {"name": "Maestro Crema Espresso 1000g", "vk": 24.4, "kat": "Bohnen", "sku": "", "lager": 0, "sid": "9861cdbd-9c00-4074-b4d7-8f668f9f1f03", "mwst": 0.2}, {"name": "Mehlspeise", "vk": 3.5, "kat": "02 Verkostung", "sku": "50121", "lager": 93, "sid": "70a7ab50-7d73-49d9-b2b2-9986d0b1e6db", "mwst": 0.1}, {"name": "Mein Esel - Kalamon Oliven 1000g", "vk": 24.9, "kat": "Antipasti", "sku": "", "lager": 1, "sid": "19c86ddc-7a3a-465d-8238-49c99546b284", "mwst": 0.2}, {"name": "Mein Esel - Kalamon Oliven 210g", "vk": 9.9, "kat": "Antipasti", "sku": "", "lager": 10, "sid": "6ae0b7f8-ec50-476f-acb1-61e6b2e57d79", "mwst": 0.2}, {"name": "Mein Esel - Kalamon Oliven 500g", "vk": 13.9, "kat": "Antipasti", "sku": "", "lager": 10, "sid": "1fc181ce-2965-47ff-ae3c-9f41b6cbfca1", "mwst": 0.2}, {"name": "MeinEsel Olivenöl 1000ml", "vk": 23.8, "kat": "Öl", "sku": "", "lager": 10, "sid": "312e00e6-a637-45d0-9414-cd8d0fb76039", "mwst": 0.2}, {"name": "Mineralwasser Flasche", "vk": 3.0, "kat": "01 Getränke", "sku": "5010-1", "lager": 100, "sid": "e562d359-1f67-4ba1-8b47-d427c9cb6513", "mwst": 0.1}, {"name": "Mokaflor Oro 1000g", "vk": 26.8, "kat": "Bohnen", "sku": "8006987841171-1", "lager": 0, "sid": "2cd5866a-9535-4cae-ae06-53267bd0dcd5", "mwst": 0.2}, {"name": "Molinari Intenso Rosso 1000g", "vk": 27.0, "kat": "Bohnen", "sku": "8001688710016", "lager": 3, "sid": "258f98f0-6286-4079-9563-eca713ffbf55", "mwst": 0.2}, {"name": "Molinari Tradizione Oro 1000g", "vk": 28.9, "kat": "Bohnen", "sku": "8001688710011", "lager": 3, "sid": "aec2c863-fbe6-4ad9-86e7-6746af414b3d", "mwst": 0.2}, {"name": "Mozzarella di Bufala", "vk": 5.25, "kat": "Formaggio", "sku": "", "lager": 0, "sid": "26bc2030-ef13-4121-9cd9-c7eb1e25b865", "mwst": 0.1}, {"name": "Negroni", "vk": 7.9, "kat": "01 Getränke", "sku": "", "lager": 100, "sid": "b59c921e-20a1-4a1e-821c-f3618880fe8e", "mwst": 0.1}, {"name": "Nigl Grüner Veltliner Freiheit", "vk": 11.9, "kat": "03 Flaschen", "sku": "36958-2", "lager": 0, "sid": "71dc3616-b1f9-47b8-a677-3d4def781cdf", "mwst": 0.2}, {"name": "Omkafe Diamante 1000g", "vk": 26.9, "kat": "Bohnen", "sku": "6068", "lager": 4, "sid": "09ade539-f9d1-46ad-af0a-b5a7441de63a", "mwst": 0.2}, {"name": "Omkafe Oro 1000g", "vk": 29.5, "kat": "Bohnen", "sku": "2005", "lager": 5, "sid": "e5b137c3-89e9-41bd-a0c4-a022e7ff7301", "mwst": 0.2}, {"name": "Omkafe Perla 1000g", "vk": 25.9, "kat": "Bohnen", "sku": "1008", "lager": 5, "sid": "25c89979-b01e-4d6f-a774-4e7268ef494a", "mwst": 0.2}, {"name": "Orange Seville Marmalade 340g", "vk": 5.9, "kat": "Dolce", "sku": "6319-1", "lager": 3, "sid": "551d512a-aad3-45bc-8c3b-4ece922b300c", "mwst": 0.2}, {"name": "Orangenmarmelade Seville 300g", "vk": 4.9, "kat": "Dolce", "sku": "6326", "lager": 3, "sid": "d3dd6d23-ed23-4f4d-9541-83d4b737f4f5", "mwst": 0.2}, {"name": "Orangenmarmelade mit Whiskey 300g", "vk": 4.9, "kat": "Dolce", "sku": "6319", "lager": 4, "sid": "a37ffd55-3c73-4e06-b2b0-37423a200b81", "mwst": 0.2}, {"name": "PPura Fusilli Urkorn", "vk": 3.5, "kat": "Pasta", "sku": "7640143670345", "lager": 5, "sid": "3538121f-f172-4b2a-b733-a3c200ece206", "mwst": 0.2}, {"name": "PPura Linguine Vollkorn", "vk": 2.5, "kat": "Pasta", "sku": "", "lager": 0, "sid": "0644dee3-c3ea-4243-b237-308e197fbb42", "mwst": 0.2}, {"name": "PPura Olivenöl Amalfi Zitrone 100ml", "vk": 5.0, "kat": "Öl", "sku": "7640143672387", "lager": 4, "sid": "5aa01904-ce95-49a5-b203-609d66fb00a4", "mwst": 0.2}, {"name": "PPura Olivenöl Mammas Chili 100ml", "vk": 5.0, "kat": "Öl", "sku": "7640143672363", "lager": 5, "sid": "2f394e93-4b5a-4d6c-a025-69e6e315ac8b", "mwst": 0.2}, {"name": "PPura Olivenöl Mammas Gemüse 100ml", "vk": 5.0, "kat": "Öl", "sku": "7640143672370", "lager": 0, "sid": "936335cc-a78f-467d-ad1f-ed9e5eb0f6fe", "mwst": 0.2}, {"name": "PPura Olivenöl Rosa Passione 100ml", "vk": 5.0, "kat": "Öl", "sku": "7640143672400", "lager": 4, "sid": "b23536cd-638a-46b9-b46b-4207e887e9e5", "mwst": 0.2}, {"name": "PPura Olivenöl Toskana Kräuter 100ml", "vk": 5.0, "kat": "Öl", "sku": "7640143672394", "lager": 1, "sid": "5a325983-5ae5-49bf-bed2-c4b17dd62e04", "mwst": 0.2}, {"name": "PPura Passata 700g", "vk": 1.99, "kat": "Sugo", "sku": "", "lager": 10, "sid": "82931856-1f4d-4587-b502-8546adad0154", "mwst": 0.2}, {"name": "PPura Penne Bio", "vk": 2.5, "kat": "Pasta", "sku": "7640143670147", "lager": 2, "sid": "55b8b037-5b27-4093-8519-e31e09f75469", "mwst": 0.2}, {"name": "PPura Pesto Artischocken Zitrone", "vk": 3.5, "kat": "Pesto", "sku": "6174", "lager": 0, "sid": "6bb1899d-4717-4373-9824-7683e14b13b2", "mwst": 0.2}, {"name": "PPura Pesto Gemüse Chilli", "vk": 3.5, "kat": "Pesto", "sku": "6047", "lager": 2, "sid": "1d5802dc-62b0-41bf-9c38-bd03178c147d", "mwst": 0.2}, {"name": "PPura Pesto Genovese Pinien", "vk": 3.5, "kat": "Pesto", "sku": "6173", "lager": 1, "sid": "6d2cd462-48cf-4819-83f5-919a0f2083a6", "mwst": 0.2}, {"name": "PPura Pesto Kichererbsen Zitrone", "vk": 3.5, "kat": "Pesto", "sku": "6045", "lager": 0, "sid": "d5bfff44-a517-44ba-80e9-99f3ba5d670d", "mwst": 0.2}, {"name": "PPura Pesto Limette Cashews", "vk": 3.5, "kat": "Pesto", "sku": "7640143671168", "lager": 0, "sid": "0009f836-8d21-4baa-8de8-cc17a3fa7ca8", "mwst": 0.2}, {"name": "PPura Pesto Pomodori", "vk": 3.5, "kat": "Pesto", "sku": "7640143671113", "lager": 2, "sid": "f8ef232d-6862-4786-9816-ec10a2afde72", "mwst": 0.2}, {"name": "PPura Pizza Sauce", "vk": 5.7, "kat": "Sugo", "sku": "7640143674336", "lager": 10, "sid": "97742976-5063-4075-9e8c-49d03ae4d6a0", "mwst": 0.2}, {"name": "PPura Spaghetti Urkorn", "vk": 2.5, "kat": "Pasta", "sku": "7640143670352", "lager": 0, "sid": "3f603fa9-0fe2-4518-b571-b61757a16337", "mwst": 0.2}, {"name": "PPura Sugo Basilico", "vk": 3.5, "kat": "Sugo", "sku": "7640143674121", "lager": 13, "sid": "c22286b5-f99a-4e02-ad68-7add3afcbb3b", "mwst": 0.2}, {"name": "PPura Sugo Bio Arrabbiata", "vk": 3.5, "kat": "Sugo", "sku": "7640143674091", "lager": 1, "sid": "fdb1edb0-c880-4dd5-8b64-1398671d6116", "mwst": 0.2}, {"name": "PPura Sugo Bio Mascarpone", "vk": 3.5, "kat": "Sugo", "sku": "6180", "lager": 0, "sid": "3de11f3e-2f37-4a6c-af4a-6ee7cb6e6aff", "mwst": 0.2}, {"name": "PPura Sugo Bio Paprika", "vk": 3.5, "kat": "Sugo", "sku": "7640143674077", "lager": 6, "sid": "ddde565b-ea11-4543-9c25-f930fb73221b", "mwst": 0.2}, {"name": "PPura Sugo Bio Parmigiana", "vk": 3.5, "kat": "Sugo", "sku": "6177", "lager": 0, "sid": "8d8fbdc3-1a39-4c33-96d6-edc3529e59ca", "mwst": 0.2}, {"name": "PPura Sugo Vegan Bolognese", "vk": 3.5, "kat": "Sugo", "sku": "", "lager": 0, "sid": "eb3ac113-0bc6-4c2a-9a86-379471af81d4", "mwst": 0.2}, {"name": "Parana Crema 60/40 1000g", "vk": 26.5, "kat": "Bohnen", "sku": "8025287122797", "lager": 0, "sid": "a10c19b9-f5e5-4b2a-bea7-48c6d8eff003", "mwst": 0.2}, {"name": "Parana DolceSweet 80/20 1000g", "vk": 26.5, "kat": "Bohnen", "sku": "0", "lager": 3, "sid": "2c0ca3ed-f889-4f08-94ad-03b7ac095887", "mwst": 0.2}, {"name": "Parana Espresso 70/30 1000g", "vk": 26.5, "kat": "Bohnen", "sku": "8025287122544", "lager": 19, "sid": "90d65a38-9efe-44bc-8840-93bdd6417e2d", "mwst": 0.2}, {"name": "Parmesan Reggiano 100g", "vk": 2.8, "kat": "Formaggio", "sku": "", "lager": 5, "sid": "8b54aad2-47fc-4fde-9f48-febe6d1f5bb9", "mwst": 0.1}, {"name": "Passata di Pomodoro 720g", "vk": 4.5, "kat": "Specials", "sku": "6066", "lager": 8, "sid": "71b3e2bd-fa89-4a92-8103-c5d80faf014e", "mwst": 0.2}, {"name": "Pasta Teller", "vk": 8.5, "kat": "02 Verkostung", "sku": "5015", "lager": 0, "sid": "249c3952-e187-4be1-8860-7d41ef0e973e", "mwst": 0.1}, {"name": "Pellini Cremoso #9", "vk": 14.9, "kat": "Bohnen", "sku": "8001685122416", "lager": 3, "sid": "362fffd7-6cd8-49fb-97c0-195924cc0034", "mwst": 0.2}, {"name": "Pellini Vivace #82", "vk": 12.9, "kat": "Bohnen", "sku": "8001685122423", "lager": 0, "sid": "0b2e5643-be04-400a-84ba-559e018f665d", "mwst": 0.2}, {"name": "Pistazien Creme", "vk": 7.9, "kat": "Sugo", "sku": "", "lager": 0, "sid": "da4f82b3-4ecc-4806-902c-2549c986217a", "mwst": 0.2}, {"name": "Pittnauer Blaufränkisch", "vk": 9.8, "kat": "03 Flaschen", "sku": "9120011730039", "lager": 0, "sid": "fbbba8d1-a8f5-4175-bc67-c98722f4c1c3", "mwst": 0.2}, {"name": "Pralinen Stange \"Frohe Ostern\"", "vk": 8.2, "kat": "Dolce", "sku": "7868000927405-1", "lager": 0, "sid": "c960bc7f-f777-4ad5-9612-c0cc357ef6e6", "mwst": 0.2}, {"name": "ProbierSeidl Standard", "vk": 3.0, "kat": "01 Getränke", "sku": "5007", "lager": 84, "sid": "82518aa5-75b1-4fd8-bb99-6b7de0de175c", "mwst": 0.2}, {"name": "Prosecco Klassik", "vk": 4.5, "kat": "01 Getränke", "sku": "5018", "lager": 91, "sid": "a1953de8-3b78-424b-90b6-e5ad05952c37", "mwst": 0.2}, {"name": "Prosecco Rose", "vk": 4.8, "kat": "01 Getränke", "sku": "5017", "lager": 84, "sid": "730a4024-23e1-4937-9974-50993e259b7a", "mwst": 0.2}, {"name": "Retter BIO Elixier Ginger Ingwer 500ml", "vk": 16.9, "kat": "03 Flaschen", "sku": "", "lager": 3, "sid": "a67326fa-50ab-46b8-8dc9-aa0890ba27d9", "mwst": 0.1}, {"name": "Retter BIO Elixier Ginger Ingwer Shot", "vk": 4.4, "kat": "03 Flaschen", "sku": "", "lager": 12, "sid": "552683d9-aa7c-454f-ba1d-429056423498", "mwst": 0.1}, {"name": "Retter BIO Hampel-Pampelmuse pur 750 ml", "vk": 8.9, "kat": "03 Flaschen", "sku": "", "lager": 0, "sid": "b00293bd-da3d-4340-846b-e1f269092fe0", "mwst": 0.1}, {"name": "Riso Carnaroli 1kg", "vk": 8.9, "kat": "Specials", "sku": "6065", "lager": 14, "sid": "1e3efd43-aad6-45aa-b89f-5531e928fc19", "mwst": 0.2}, {"name": "Riso Carnaroli Classico", "vk": 8.9, "kat": "Pasta", "sku": "8052789950405", "lager": 10, "sid": "218d8abe-bb25-48f2-a41f-654142f818cc", "mwst": 0.2}, {"name": "Rummo Cannelloni all'Uovo #176", "vk": 5.5, "kat": "Pasta", "sku": "8008343221764", "lager": 0, "sid": "f20cc030-8da0-4360-b591-e54c08cc4a11", "mwst": 0.2}, {"name": "Rummo Casarecce #88", "vk": 2.5, "kat": "Pasta", "sku": "8008343200882", "lager": 16, "sid": "abf061bc-7202-4011-b4fc-b7bace4df78c", "mwst": 0.2}, {"name": "Rummo Elicoidali Integrali #49", "vk": 3.9, "kat": "Pasta", "sku": "8008343709491", "lager": 16, "sid": "7e90354b-3c96-4ed2-ab7a-b5e23f9ae109", "mwst": 0.2}, {"name": "Rummo Gnoccetti Sardi #63", "vk": 2.5, "kat": "Pasta", "sku": "8008343200639", "lager": 16, "sid": "dc38e49d-f53a-4362-80e1-5ebdd23df8f7", "mwst": 0.2}, {"name": "Rummo Gnocchi di Patate", "vk": 4.0, "kat": "Pasta", "sku": "8008343201179", "lager": 4, "sid": "fbbdfe50-b931-4068-a2b9-b661efa4da8e", "mwst": 0.2}, {"name": "Rummo Gnocchi di Patate - Glutenfrei", "vk": 5.5, "kat": "Pasta", "sku": "8008343801171", "lager": 1, "sid": "06eaeb16-f8b9-4303-bfad-2b78d14a3604", "mwst": 0.2}, {"name": "Rummo Maccheroncelli Rigati #7", "vk": 2.5, "kat": "Pasta", "sku": "8008343200073", "lager": 16, "sid": "f62e3f66-5ad7-4f3f-834d-4d75c820d5af", "mwst": 0.2}, {"name": "Rummo Pasta Bucatini #6", "vk": 2.5, "kat": "Pasta", "sku": "8008343200066", "lager": 0, "sid": "96965af2-df26-44bf-9e08-820ee2704cd2", "mwst": 0.2}, {"name": "Rummo Pasta Conchiglie Rigate #42", "vk": 2.5, "kat": "Pasta", "sku": "8008343200424", "lager": 0, "sid": "7871b0cc-b8fb-4849-b285-2c06aed568be", "mwst": 0.2}, {"name": "Rummo Pasta Conchiglioni Rigati #147", "vk": 4.9, "kat": "Pasta", "sku": "8008343201476", "lager": 12, "sid": "8cc2c943-92d1-4ddc-8ae6-a630aef6f59a", "mwst": 0.2}, {"name": "Rummo Pasta Farfalle #85", "vk": 2.5, "kat": "Pasta", "sku": "8008343200851", "lager": 0, "sid": "3e2d60a5-5d77-42e8-8e89-96ab86131531", "mwst": 0.2}, {"name": "Rummo Pasta Fettucce #15", "vk": 2.5, "kat": "Pasta", "sku": "6206", "lager": 0, "sid": "306cbb4c-dd29-4864-b7e5-39a9ff315b44", "mwst": 0.2}, {"name": "Rummo Pasta Fusilli #48", "vk": 2.5, "kat": "Pasta", "sku": "8008343200486", "lager": 14, "sid": "a0a7be11-8687-4919-a084-9a1daacb4fa3", "mwst": 0.2}, {"name": "Rummo Pasta Gomiti Rigati #169", "vk": 2.5, "kat": "Pasta", "sku": "6207", "lager": 0, "sid": "88d88819-428b-4a0e-8729-9bae2a40a056", "mwst": 0.2}, {"name": "Rummo Pasta Lasagne #173", "vk": 4.9, "kat": "Pasta", "sku": "8008343201735", "lager": 10, "sid": "e99a7c25-8b06-44c1-9f4e-1ddcce1bd7c4", "mwst": 0.2}, {"name": "Rummo Pasta Linguine #13", "vk": 2.5, "kat": "Pasta", "sku": "8008343200134", "lager": 20, "sid": "482918df-23b1-41df-b8a6-08e40f053080", "mwst": 0.2}, {"name": "Rummo Pasta Orecciette #87", "vk": 4.9, "kat": "Pasta", "sku": "8008343200875", "lager": 12, "sid": "a990291c-e042-4027-b41f-4173dbf32378", "mwst": 0.2}, {"name": "Rummo Pasta Paccheri #111", "vk": 3.5, "kat": "Pasta", "sku": "8008343201117", "lager": 0, "sid": "cfd1b9a3-7d5d-4332-8f27-55a0028873fa", "mwst": 0.2}, {"name": "Rummo Pasta Penne Rigate #66", "vk": 3.0, "kat": "Pasta", "sku": "6203", "lager": 0, "sid": "c48731a9-722a-4759-8345-a1cc6cabdf2a", "mwst": 0.2}, {"name": "Rummo Pasta Riccioli #54", "vk": 2.5, "kat": "Pasta", "sku": "8008343200547", "lager": 15, "sid": "80b7d887-55d7-4531-a8d6-006c0deb341e", "mwst": 0.2}, {"name": "Rummo Pasta Rigatoni #50", "vk": 2.5, "kat": "Pasta", "sku": "8008343200509", "lager": 16, "sid": "64e79251-1b33-4a69-a23e-1d1b8dd7d19c", "mwst": 0.2}, {"name": "Rummo Pasta Spaghetti #3", "vk": 2.5, "kat": "Pasta", "sku": "6196", "lager": 46, "sid": "cc44c4c7-89ab-4d9d-8b93-be0b63d38ee6", "mwst": 0.2}, {"name": "Rummo Pasta Spaghetti #5", "vk": 2.5, "kat": "Pasta", "sku": "8008343200059", "lager": 42, "sid": "68619fb1-9f08-497c-b9cf-456ad16f4f89", "mwst": 0.2}, {"name": "Rummo Pasta Tagliatelle #107", "vk": 4.5, "kat": "Pasta", "sku": "8008343201070", "lager": 11, "sid": "57ca5bd9-3652-49d3-89f4-cfac3f55d247", "mwst": 0.2}, {"name": "Rummo Pasta Zita Tagliati #36", "vk": 2.5, "kat": "Pasta", "sku": "8008343200363", "lager": 16, "sid": "6a761b4f-647a-4901-bc7c-a6afdcce4fd7", "mwst": 0.2}, {"name": "Rummo Pasta Zite #10", "vk": 4.0, "kat": "Pasta", "sku": "6195", "lager": 0, "sid": "811b50ec-e14a-4007-b6d6-1f6904ee7427", "mwst": 0.2}, {"name": "Rummo Radiatori #137", "vk": 2.5, "kat": "Pasta", "sku": "8008343201377", "lager": 16, "sid": "cd1b1a1c-96c1-4c64-9678-c045b6f01fe0", "mwst": 0.2}, {"name": "Rummo Ragu alla Bolognese 340g", "vk": 4.9, "kat": "Sugo", "sku": "8008343299664", "lager": 8, "sid": "622cd015-650b-452c-b92d-e76d7017a871", "mwst": 0.2}, {"name": "Rummo Spaghettini #2", "vk": 2.5, "kat": "Pasta", "sku": "8008343200028", "lager": 24, "sid": "9790968c-7cc7-4e83-95d1-87c74de012f6", "mwst": 0.2}, {"name": "Rummo Sugo al Basilico 340g", "vk": 3.9, "kat": "Sugo", "sku": "6181", "lager": 14, "sid": "dc79e6b1-6772-469a-a0d2-d9722d649f03", "mwst": 0.2}, {"name": "Salami Fenchel 100g", "vk": 3.6, "kat": "Salami", "sku": "", "lager": 2, "sid": "74d7581e-32e4-458d-a8ad-1b4f27c1b7d8", "mwst": 0.2}, {"name": "Salami Klassik Schwein 100g", "vk": 3.6, "kat": "Salami", "sku": "", "lager": 2, "sid": "2147a5cc-19df-4166-aa53-d600b8693118", "mwst": 0.2}, {"name": "Salami Trüffel 100g", "vk": 5.0, "kat": "Salami", "sku": "", "lager": 2, "sid": "0d0c95ca-82db-4fcb-94a9-cfffe2cc7de7", "mwst": 0.2}, {"name": "Salsa Tartufata 130g", "vk": 9.9, "kat": "Pesto", "sku": "", "lager": 0, "sid": "3c1f8d13-05c8-441b-8eb4-7aea0653a770", "mwst": 0.2}, {"name": "SanPelegrino Limo", "vk": 3.0, "kat": "01 Getränke", "sku": "5011", "lager": 0, "sid": "0f4ac7aa-6747-40c2-b219-6f4751877bbb", "mwst": 0.2}, {"name": "Sapori Amaretti Soft", "vk": 3.9, "kat": "Dolce", "sku": "", "lager": 0, "sid": "acb6f307-5885-4fb3-93e5-a459784e6d63", "mwst": 0.2}, {"name": "Sapori Cantuccini", "vk": 3.9, "kat": "Dolce", "sku": "", "lager": 0, "sid": "5680b920-0f8c-4385-9dc0-c8f94a256ff8", "mwst": 0.2}, {"name": "Schenkel Anchovis in Olivenöl 105g", "vk": 4.8, "kat": "Antipasti", "sku": "9001383003092-1", "lager": 0, "sid": "961c3ab0-2dc6-4808-bf08-437134d55103", "mwst": 0.2}, {"name": "Schenkel Anchovis mit Kapern 105g", "vk": 4.8, "kat": "Antipasti", "sku": "9001383003092", "lager": 2, "sid": "59ef13be-eda0-4913-af15-b13a0a27ead2", "mwst": 0.2}, {"name": "SingleTasting", "vk": 3.5, "kat": "02 Verkostung", "sku": "5012", "lager": -5, "sid": "36bff3e0-f546-4e7f-835a-c9e166558185", "mwst": 0.1}, {"name": "Son Valls Mallorca Olivenöl 500ml", "vk": 16.5, "kat": "Öl", "sku": "9120086320029", "lager": 6, "sid": "9589b008-931d-4efd-b676-c8f0f1dac0d5", "mwst": 0.2}, {"name": "Stierschneider Kirchensteig GV", "vk": 12.9, "kat": "03 Flaschen", "sku": "", "lager": 0, "sid": "a267bbd6-d040-4b35-b6a8-3b39c144e096", "mwst": 0.2}, {"name": "Stoppel", "vk": 12.0, "kat": "03 Flaschen", "sku": "", "lager": 100, "sid": "9c8efe5d-cc10-4c90-b055-06eca19cd886", "mwst": 0.2}, {"name": "Sugo al tartufo", "vk": 6.5, "kat": "Sugo", "sku": "", "lager": 0, "sid": "41da6570-0b8b-417b-8d48-86b63b073c98", "mwst": 0.2}, {"name": "Tarallini Original Pugliesi 400g", "vk": 6.6, "kat": "Antipasti", "sku": "8033540373091", "lager": -2, "sid": "cd5282a8-38f8-45bb-942d-81b86da8aec9", "mwst": 0.2}, {"name": "Tartufino Mix 150g", "vk": 15.9, "kat": "Dolce", "sku": "6044", "lager": 16, "sid": "cfd12d3d-faac-4bd2-83d6-da283993847a", "mwst": 0.2}, {"name": "Tartufo Dolce Single", "vk": 1.0, "kat": "02 Verkostung", "sku": "5005", "lager": -7, "sid": "8560aff0-92a2-475d-9535-82fe2f8428ed", "mwst": 0.1}, {"name": "Tartufo Pistacchio", "vk": 16.9, "kat": "Dolce", "sku": "6160", "lager": 30, "sid": "61a40893-4552-4384-b212-e95cfd895c32", "mwst": 0.2}, {"name": "Tito Kaminwurzn Mild", "vk": 4.4, "kat": "Salami", "sku": "1234567", "lager": 5, "sid": "0eb7e86e-6328-40e3-af66-72fa545258d4", "mwst": 0.2}, {"name": "Tito Pancetta Affumiciata Bauchspeck", "vk": 5.5, "kat": "Salami", "sku": "2500120003526", "lager": 0, "sid": "f3d71c71-fc4a-498e-9c16-fafabf35356b", "mwst": 0.2}, {"name": "Tito Salami Fenchel 500g", "vk": 18.9, "kat": "Salami", "sku": "123456-1", "lager": 0, "sid": "d003d88d-a96f-44fa-9f79-39605d73e331", "mwst": 0.2}, {"name": "Tito Salami Klassik 500g", "vk": 18.9, "kat": "Salami", "sku": "123456-1-1-1", "lager": 0, "sid": "af0ab19f-e94b-40fa-bdc8-03aef5d0ffb8", "mwst": 0.2}, {"name": "Tito Salami Knoblauch 500g", "vk": 18.9, "kat": "Salami", "sku": "123456-1-1", "lager": -1, "sid": "7a3a6f89-c03f-4860-97b1-badaaefbfb34", "mwst": 0.2}, {"name": "Tito Salami Trüffel 200g", "vk": 8.9, "kat": "Salami", "sku": "123456", "lager": 1, "sid": "d59649bc-7b7a-4aee-8003-7ad230265e68", "mwst": 0.2}, {"name": "Tito Trüffelkäse 600g", "vk": 20.4, "kat": "Formaggio", "sku": "2502180005908", "lager": 3, "sid": "4135cb4e-a4e1-4e90-8611-7ea9c33a1786", "mwst": 0.1}, {"name": "Trüffelöl 100ml Elle esse", "vk": 11.9, "kat": "Öl", "sku": "8008348001804", "lager": 0, "sid": "5201ed69-b8de-4772-b30f-56843fd190d9", "mwst": 0.2}, {"name": "Vergnano Espresso 1000g", "vk": 23.9, "kat": "Bohnen", "sku": "8001800000131", "lager": 1, "sid": "bef761ef-b666-4a1c-ba21-43394bed322f", "mwst": 0.2}, {"name": "Vergnano Gran Aroma 1000g", "vk": 22.9, "kat": "Bohnen", "sku": "8001800000094", "lager": 0, "sid": "5a36f71a-353b-4783-b68c-1be00cb899ba", "mwst": 0.2}, {"name": "Vietnam Kaffeekocher", "vk": 15.0, "kat": "Dolce", "sku": "6167", "lager": 0, "sid": "ba009237-c2c2-4798-bb4c-beafdff9a71c", "mwst": 0.2}, {"name": "WoldoClean Entkalker 750ml", "vk": 9.9, "kat": "Zubehör", "sku": "6026", "lager": 0, "sid": "74a1b78d-102b-4a7c-83bf-e2e134e41575", "mwst": 0.2}];
-// Infos finden
-// ── localStorage cache ──────────────────────────────────────────────────────
- const STORE = 'am_lager_v2';
+const CC = {
+  "01 Getränke": "#e0f0ff", "02 Verkostung": "#ede9f6", "03 Flaschen": "#fbe8d8",
+  "Antipasti": "#fff5d6", "Bohnen": "#e6ddd0", "Dolce": "#fde8ec",
+  "Formaggio": "#f0eeeb", "Öl": "#f5f5d0", "Pasta": "#fde8d8",
+  "Pesto": "#dff0e8", "Salami": "#fde0e0", "Specials": "#e8e0f5",
+  "Sugo": "#fde0e0", "Zubehör": "#eeeeee", "Gutscheine": "#e0f5e0",
+  "Sonstige": "#f0f0f0"
+};
+
+// ── BASE (197 Produkte) ──────────────────────────────────────────────────
+const BASE = [
+  {"name": "Aceto Balsamico di Modena IGP 500ml", "vk": 5.9, "kat": "Öl", "sku": "", "lager": 7, "sid": "adeb7d4c-3113-4130-a6bc-37f10cf31c76", "mwst": 0.2},
+  {"name": "Affogato", "vk": 5.5, "kat": "01 Getränke", "sku": "5004", "lager": 100, "sid": "141d439a-5126-4b6d-a21f-84017fed5257", "mwst": 0.2},
+  {"name": "AlpsCoffee Bio Natura 250g", "vk": 6.9, "kat": "Bohnen", "sku": "4007460043413", "lager": 0, "sid": "39fd8846-b2fd-4688-9d53-2eb5cc88a5f1", "mwst": 0.2},
+  {"name": "AlpsCoffee Espresso Bar 1000g", "vk": 30.5, "kat": "Bohnen", "sku": "", "lager": 6, "sid": "5cf17f36-834a-47cc-9dce-e13f5b662565", "mwst": 0.2},
+  {"name": "AlpsCoffee Espresso Bio Organico 1000g", "vk": 35.8, "kat": "Bohnen", "sku": "4007460019203", "lager": 0, "sid": "b4fdd138-24e2-4127-9a3e-a7434ba674e4", "mwst": 0.2},
+  {"name": "AlpsCoffee Espresso Decaffeinato 250g gemahlen", "vk": 9.0, "kat": "Bohnen", "sku": "6037-3", "lager": 0, "sid": "c38d0246-656e-4e7a-95f4-707157462f5c", "mwst": 0.2},
+  {"name": "AlpsCoffee Espresso Decaffeinato 500g", "vk": 18.6, "kat": "Bohnen", "sku": "4007460021602", "lager": 0, "sid": "20a55a5b-b1a2-45dc-8b37-721de3654c96", "mwst": 0.2},
+  {"name": "AlpsCoffee Harmonie 250g", "vk": 8.6, "kat": "Bohnen", "sku": "6094", "lager": 0, "sid": "0ec0d076-ec57-48af-bee1-97d98e1f5d08", "mwst": 0.2},
+  {"name": "Appassimento Rotwein", "vk": 9.6, "kat": "03 Flaschen", "sku": "8002053035925", "lager": 3, "sid": "2a1e0486-7fec-4853-a7f6-a0c83d1406ed", "mwst": 0.2},
+  {"name": "Belegtes Brot", "vk": 4.5, "kat": "02 Verkostung", "sku": "", "lager": 92, "sid": "3f830248-adc2-40b6-a225-4bdc7061c0df", "mwst": 0.1},
+  {"name": "BioLimo Divers", "vk": 3.5, "kat": "01 Getränke", "sku": "5010", "lager": -6, "sid": "7732e253-c75f-4932-bee7-e9aab445bf07", "mwst": 0.2},
+  {"name": "Blaser Cafe - Classic 1000g", "vk": 25.9, "kat": "Bohnen", "sku": "1508454", "lager": 0, "sid": "60e23d71-b6cd-4113-b09f-9b8b6d92f455", "mwst": 0.2},
+  {"name": "Blaser Cafe - Lilla e Rose 1000g", "vk": 25.9, "kat": "Bohnen", "sku": "6030", "lager": 0, "sid": "ebd63764-b809-4298-a849-b3fd2a6ec4c3", "mwst": 0.2},
+  {"name": "Blaser Cafe - Marone 1000g", "vk": 22.9, "kat": "Bohnen", "sku": "6030-1", "lager": 0, "sid": "c7f1b10a-ca1e-46f9-bba1-2a24f259cd6d", "mwst": 0.2},
+  {"name": "Borgo Molino Motivo Oro", "vk": 12.9, "kat": "03 Flaschen", "sku": "8002053035925", "lager": 2, "sid": "c1c9ccdb-3b55-4137-a4ac-c324921500db", "mwst": 0.2},
+  {"name": "Borgo Molino Motivo Rose", "vk": 12.9, "kat": "03 Flaschen", "sku": "8002053035925", "lager": 20, "sid": "951fe73d-91ec-4374-be86-17e50863c974", "mwst": 0.2},
+  {"name": "Brotkorb", "vk": 5.0, "kat": "02 Verkostung", "sku": "", "lager": 97, "sid": "5eca32c0-78d7-490b-b2bc-706d46ccc8fd", "mwst": 0.1},
+  {"name": "Burrata di Bufala", "vk": 5.9, "kat": "Formaggio", "sku": "", "lager": 0, "sid": "110e498c-cca2-4271-9a59-7f02dcd2f4c6", "mwst": 0.1},
+  {"name": "Cagliari CremEspresso 1000g", "vk": 21.9, "kat": "Bohnen", "sku": "8004413000703", "lager": 0, "sid": "da8093d7-97b6-4f47-ad62-6da66217d62e", "mwst": 0.2},
+  {"name": "Cagliari Gran Rossa", "vk": 25.9, "kat": "Bohnen", "sku": "6093", "lager": 1, "sid": "bc735842-7d73-4b92-aa6a-2ebc6eb83614", "mwst": 0.2},
+  {"name": "Canella Brut 47 Prosecco", "vk": 8.9, "kat": "03 Flaschen", "sku": "8006233101356", "lager": 0, "sid": "07d81de1-8d3c-4baa-8938-56d80c3394c8", "mwst": 0.2},
+  {"name": "Canella Prosecco Superiore DOCG 200ml", "vk": 3.5, "kat": "03 Flaschen", "sku": "80062331014790", "lager": 0, "sid": "b879e755-ad30-4e6b-acbe-c20ffead65cd", "mwst": 0.2},
+  {"name": "Canephora Crema 1000g", "vk": 25.9, "kat": "Bohnen", "sku": "1001", "lager": 150, "sid": "e4cf0575-b727-468d-a016-54aee67a1393", "mwst": 0.2},
+  {"name": "Canephora Crema 1000g B2B", "vk": 22.7, "kat": "Bohnen", "sku": "1001-1", "lager": 0, "sid": "6eae21c1-ddc2-4d87-917a-a9ce41bd1216", "mwst": 0.2},
+  {"name": "Cappuccino", "vk": 4.5, "kat": "01 Getränke", "sku": "5002", "lager": 98, "sid": "8b3dd24c-c6d1-43d2-a824-86ae1d8c556c", "mwst": 0.2},
+  {"name": "Chemex Filter für 6-10 Tassen Karaffe", "vk": 12.9, "kat": "Zubehör", "sku": "", "lager": 10, "sid": "8191af73-31e6-4ec6-9c02-48e697bc41be", "mwst": 0.2},
+  {"name": "Chemex Natur Filter für 6-10 Tassen Karaffe", "vk": 12.9, "kat": "Zubehör", "sku": "28068001050", "lager": 10, "sid": "586fef30-960e-4dbb-bd96-01b89997eb06", "mwst": 0.2},
+  {"name": "Combo Special", "vk": 10.0, "kat": "02 Verkostung", "sku": "", "lager": 99, "sid": "0be83cef-f64c-431f-8e88-4bd7eee98693", "mwst": 0.1},
+  {"name": "Crodino Plus", "vk": 7.5, "kat": "01 Getränke", "sku": "", "lager": 98, "sid": "e305c97d-ff8e-4a71-87e8-84b21bf1e46b", "mwst": 0.1},
+  {"name": "Crodino Pur", "vk": 4.9, "kat": "01 Getränke", "sku": "5009", "lager": 100, "sid": "08d48015-2d90-4cd1-8dc4-07643f4eea5c", "mwst": 0.2},
+  {"name": "Dead or Alive No3 1000g", "vk": 24.9, "kat": "Bohnen", "sku": "6232", "lager": 0, "sid": "5379b7b2-895e-4316-9e76-f39a7aa867f1", "mwst": 0.2},
+  {"name": "Dead or Alive Quattro 1000g", "vk": 25.9, "kat": "Bohnen", "sku": "6229", "lager": 0, "sid": "96f809c9-51f1-4eaf-acdc-b3125d5356c1", "mwst": 0.2},
+  {"name": "Durch die Vitrine (1 Person)", "vk": 8.9, "kat": "02 Verkostung", "sku": "5013", "lager": 95, "sid": "9bd9446a-425d-4796-974a-e77d4ce43db4", "mwst": 0.1},
+  {"name": "Espresso", "vk": 2.0, "kat": "01 Getränke", "sku": "5000", "lager": 96, "sid": "d0cbd18e-cda3-4e31-bc8f-6290f3553665", "mwst": 0.2},
+  {"name": "Espresso Macchiato", "vk": 3.7, "kat": "01 Getränke", "sku": "5003", "lager": 100, "sid": "0d40aa2d-6401-4a5c-8ae7-062b803c3320", "mwst": 0.2},
+  {"name": "Filetti di Alici 140g", "vk": 6.6, "kat": "Antipasti", "sku": "", "lager": 0, "sid": "27c87d72-e9fe-4e6a-8781-2d072e0e31dd", "mwst": 0.2},
+  {"name": "Filetti di Alici 580g", "vk": 17.9, "kat": "Antipasti", "sku": "", "lager": 0, "sid": "b4fff280-9d08-40a5-a6be-b565e1a4aa33", "mwst": 0.2},
+  {"name": "Fritsch Wagram Grüner Veltliner", "vk": 7.9, "kat": "03 Flaschen", "sku": "9120011266521", "lager": 0, "sid": "b34b04b2-f5d9-488b-89ef-36498862d5f1", "mwst": 0.2},
+  {"name": "Frutree Orangenschale 125g", "vk": 3.9, "kat": "Dolce", "sku": "6288", "lager": 0, "sid": "31c0fe53-7d05-4daf-8d6f-cd0a139ee5c0", "mwst": 0.2},
+  {"name": "Geschenkgutschein - 10 Euro - AlteMolkerei", "vk": 10.0, "kat": "Gutscheine", "sku": "", "lager": 100, "sid": "e9f42100-5e39-4ff5-a69b-58b380eb2e22", "mwst": 0.0},
+  {"name": "Geschenkgutschein - 20 Euro - AlteMolkerei", "vk": 20.0, "kat": "Gutscheine", "sku": "", "lager": 100, "sid": "1791dcd7-bcb7-4e7c-9efe-a2ea76df33ce", "mwst": 0.0},
+  {"name": "Geschenkgutschein - 50 Euro - AlteMolkerei", "vk": 50.0, "kat": "Gutscheine", "sku": "", "lager": 100, "sid": "10f69d16-70ad-4e1a-ae85-70775c39f905", "mwst": 0.0},
+  {"name": "GinTonic", "vk": 7.5, "kat": "01 Getränke", "sku": "", "lager": 100, "sid": "03580423-71f9-4a8a-9090-a09a26de94eb", "mwst": 0.1},
+  {"name": "Grappa 4cl", "vk": 6.5, "kat": "01 Getränke", "sku": "", "lager": 97, "sid": "62d620e7-3e66-4a1c-8087-32ea0b423c8c", "mwst": 0.1},
+  {"name": "Gratien Meyer Cremant", "vk": 13.9, "kat": "03 Flaschen", "sku": "3113590000392", "lager": 0, "sid": "bb7e6279-5ce2-42fc-9000-bd22e3332111", "mwst": 0.2},
+  {"name": "Grissini Sarandrea", "vk": 6.6, "kat": "Antipasti", "sku": "6115", "lager": 0, "sid": "adb79dcb-3220-40e9-8877-a4991a3e13a6", "mwst": 0.2},
+  {"name": "Gulasch mit Brot", "vk": 7.0, "kat": "02 Verkostung", "sku": "", "lager": 100, "sid": "00bb8c33-0825-4b9e-b9cc-95501cc4ff08", "mwst": 0.1},
+  {"name": "Hausbrandt Espresso Trieste 1000g", "vk": 29.9, "kat": "Bohnen", "sku": "8006980157859-1", "lager": 1, "sid": "a7d0d74f-22d6-4c94-9997-14a7cca6bbcf", "mwst": 0.2},
+  {"name": "Hausbrandt Gourmet 1000g", "vk": 29.9, "kat": "Bohnen", "sku": "8006980156050", "lager": 2, "sid": "42526513-b34a-4784-9047-1baf58728ef0", "mwst": 0.2},
+  {"name": "Hausbrandt Nonnetti 1000g", "vk": 24.9, "kat": "Bohnen", "sku": "8006980152458", "lager": 0, "sid": "c2223ff1-31b8-4f2b-ad3f-b17b3290c190", "mwst": 0.2},
+  {"name": "Hausbrandt Superbar 1000g", "vk": 26.9, "kat": "Bohnen", "sku": "8006980157859-1-1", "lager": 3, "sid": "3d23b0b6-eb8a-446c-b28a-255ccfcf97b0", "mwst": 0.2},
+  {"name": "Henssler Teriyaki 240ml", "vk": 5.9, "kat": "Pesto", "sku": "", "lager": 0, "sid": "66de2403-cd13-4fdd-9a9c-375b1465ce8e", "mwst": 0.2},
+  {"name": "Herencia Schokolade - 70% mit Bananenchips", "vk": 3.5, "kat": "Dolce", "sku": "7862127930027", "lager": 0, "sid": "51bb6454-d756-49a9-b323-5720c7e1d39e", "mwst": 0.2},
+  {"name": "Holzapfel Grüner Veltliner Steinfeder", "vk": 12.0, "kat": "03 Flaschen", "sku": "36958", "lager": 3, "sid": "eb980900-cc13-4c9e-86c0-484a3ed95247", "mwst": 0.2},
+  {"name": "Holzapfel Rose Zweigelt Pink", "vk": 11.9, "kat": "03 Flaschen", "sku": "9120013580137", "lager": 0, "sid": "158ecf99-83de-43ce-8774-ce840b28277b", "mwst": 0.2},
+  {"name": "Jamek Grüner Veltliner Stein am Rain", "vk": 17.0, "kat": "03 Flaschen", "sku": "36958-1", "lager": 5, "sid": "83474f94-74f5-4d17-ae5e-74ca1686be90", "mwst": 0.2},
+  {"name": "Kaffeebohne Puccini 500g", "vk": 14.9, "kat": "Bohnen", "sku": "8006980157859-1-1-2", "lager": 5, "sid": "ae19e55a-b7bb-464c-86f3-84f0f03af6d6", "mwst": 0.2},
+  {"name": "Kaffeebohne Rigoletto 500g", "vk": 15.5, "kat": "Bohnen", "sku": "8006980157859-1-1-2-1-1-1", "lager": 0, "sid": "eae22559-3869-4e66-8eb6-09b4e8fa0699", "mwst": 0.2},
+  {"name": "Kaffeebohne Scarlatti 500g", "vk": 15.2, "kat": "Bohnen", "sku": "8006980157859-1-1-2-1", "lager": 0, "sid": "f559077c-7097-43e3-8969-350836378596", "mwst": 0.2},
+  {"name": "Kaffeebohne Verdi 500g", "vk": 14.0, "kat": "Bohnen", "sku": "8006980157859-1-1-2-1-1", "lager": 1, "sid": "1f4bae3a-35be-464c-9642-d66e6960941b", "mwst": 0.2},
+  {"name": "Kapern 290g klein", "vk": 5.9, "kat": "Antipasti", "sku": "8022354005700", "lager": 0, "sid": "de55d717-cda6-40ac-8526-dda0da878192", "mwst": 0.2},
+  {"name": "Kapern 540g - Groß", "vk": 7.9, "kat": "Antipasti", "sku": "8022354005700-1", "lager": 0, "sid": "9f49fda1-2f19-42b2-a4ef-62f8c45afd42", "mwst": 0.2},
+  {"name": "Karanserhof GV Kirchensteig", "vk": 12.7, "kat": "03 Flaschen", "sku": "9120011266521", "lager": 0, "sid": "7fc5cedc-27dc-41f0-a83c-b01e8b542fe1", "mwst": 0.2},
+  {"name": "Kartserhof GV Klaus", "vk": 17.5, "kat": "03 Flaschen", "sku": "9120011266521", "lager": 0, "sid": "5a7c02ea-ca53-4380-bc39-d789c562aebe", "mwst": 0.2},
+  {"name": "Kerschbaum Blaufränkisch 2018", "vk": 9.9, "kat": "03 Flaschen", "sku": "9120004812575", "lager": 5, "sid": "347d533f-c6ab-43a4-ad1f-582fd4ebe257", "mwst": 0.2},
+  {"name": "Kerschbaum Impressario", "vk": 33.0, "kat": "03 Flaschen", "sku": "9120004812575-1", "lager": 0, "sid": "42204738-cdb3-424c-814e-b0ac00125442", "mwst": 0.2},
+  {"name": "KostAchterl Rot", "vk": 4.5, "kat": "01 Getränke", "sku": "5020", "lager": 86, "sid": "0353947b-6c8f-451a-8a65-ca0bf2b38ac9", "mwst": 0.2},
+  {"name": "KostAchterl Weiss", "vk": 3.9, "kat": "01 Getränke", "sku": "5019", "lager": 89, "sid": "740364b0-4851-40e2-9683-dca4f5be4282", "mwst": 0.2},
+  {"name": "Käse Divers 100g", "vk": 3.0, "kat": "Formaggio", "sku": "", "lager": -2, "sid": "c92bb810-7d7e-4e38-800e-0d612bfeaabc", "mwst": 0.1},
+  {"name": "La Brasiliana Marfisa 1000g", "vk": 24.9, "kat": "Bohnen", "sku": "6071", "lager": 2, "sid": "1c2ff645-526b-4722-b83e-878a59cfcb79", "mwst": 0.2},
+  {"name": "La Giardiniera di Morgan 1000ml", "vk": 18.6, "kat": "Antipasti", "sku": "", "lager": 0, "sid": "c68a076b-f9b7-48b3-a5d2-79b9dbc103c2", "mwst": 0.2},
+  {"name": "Landlbirne Schokolade 63 Kakao", "vk": 5.4, "kat": "Dolce", "sku": "7868000927405-1-1", "lager": 3, "sid": "d034e6f6-b884-4652-a8ae-f3fc2a896373", "mwst": 0.2},
+  {"name": "Lillies Assorted Fudge 250g Dose", "vk": 10.9, "kat": "Dolce", "sku": "", "lager": 0, "sid": "889aed08-e230-46cd-94d1-d1e66b8beca6", "mwst": 0.2},
+  {"name": "LuCaffe Mamma Lucia", "vk": 20.9, "kat": "Bohnen", "sku": "8021103782572", "lager": 0, "sid": "e19055d9-165a-4267-8074-a4b0f9833ae2", "mwst": 0.2},
+  {"name": "Lungo", "vk": 2.0, "kat": "01 Getränke", "sku": "5001", "lager": -4, "sid": "983e17ff-3485-43b2-b7f1-6342183806d2", "mwst": 0.2},
+  {"name": "Maestro Cafe - Aroma Crema 1000g", "vk": 24.4, "kat": "Bohnen", "sku": "", "lager": 0, "sid": "5c333cb0-d15a-45b6-a295-79395df5ce8c", "mwst": 0.2},
+  {"name": "Maestro Crema Espresso 1000g", "vk": 24.4, "kat": "Bohnen", "sku": "", "lager": 0, "sid": "9861cdbd-9c00-4074-b4d7-8f668f9f1f03", "mwst": 0.2},
+  {"name": "Mehlspeise", "vk": 3.5, "kat": "02 Verkostung", "sku": "50121", "lager": 93, "sid": "70a7ab50-7d73-49d9-b2b2-9986d0b1e6db", "mwst": 0.1},
+  {"name": "Mein Esel - Kalamon Oliven 1000g", "vk": 9.9, "kat": "Antipasti", "sku": "", "lager": 1, "sid": "19c86ddc-7a3a-465d-8238-49c99546b284", "mwst": 0.2},
+  {"name": "Mein Esel - Kalamon Oliven 210g", "vk": 9.9, "kat": "Antipasti", "sku": "", "lager": 10, "sid": "6ae0b7f8-ec50-476f-acb1-61e6b2e57d79", "mwst": 0.2},
+  {"name": "Mein Esel - Kalamon Oliven 500g", "vk": 9.9, "kat": "Antipasti", "sku": "", "lager": 10, "sid": "1fc181ce-2965-47ff-ae3c-9f41b6cbfca1", "mwst": 0.2},
+  {"name": "MeinEsel Olivenöl 1000ml", "vk": 23.8, "kat": "Öl", "sku": "", "lager": 10, "sid": "312e00e6-a637-45d0-9414-cd8d0fb76039", "mwst": 0.2},
+  {"name": "Mineralwasser Flasche", "vk": 3.0, "kat": "01 Getränke", "sku": "5010-1", "lager": 100, "sid": "e562d359-1f67-4ba1-8b47-d427c9cb6513", "mwst": 0.1},
+  {"name": "Mokaflor Oro 1000g", "vk": 26.8, "kat": "Bohnen", "sku": "8006987841171-1", "lager": 0, "sid": "2cd5866a-9535-4cae-ae06-53267bd0dcd5", "mwst": 0.2},
+  {"name": "Molinari Intenso Rosso 1000g", "vk": 27.0, "kat": "Bohnen", "sku": "8001688710016", "lager": 3, "sid": "258f98f0-6286-4079-9563-eca713ffbf55", "mwst": 0.2},
+  {"name": "Molinari Tradizione Oro 1000g", "vk": 28.9, "kat": "Bohnen", "sku": "8001688710011", "lager": 3, "sid": "aec2c863-fbe6-4ad9-86e7-6746af414b3d", "mwst": 0.2},
+  {"name": "Mozzarella di Bufala", "vk": 5.25, "kat": "Formaggio", "sku": "", "lager": 0, "sid": "26bc2030-ef13-4121-9cd9-c7eb1e25b865", "mwst": 0.1},
+  {"name": "Negroni", "vk": 7.9, "kat": "01 Getränke", "sku": "", "lager": 100, "sid": "b59c921e-20a1-4a1e-821c-f3618880fe8e", "mwst": 0.1},
+  {"name": "Nigl Grüner Veltliner Freiheit", "vk": 11.9, "kat": "03 Flaschen", "sku": "36958-2", "lager": 0, "sid": "71dc3616-b1f9-47b8-a677-3d4def781cdf", "mwst": 0.2},
+  {"name": "Omkafe Diamante 1000g", "vk": 26.9, "kat": "Bohnen", "sku": "6068", "lager": 4, "sid": "09ade539-f9d1-46ad-af0a-b5a7441de63a", "mwst": 0.2},
+  {"name": "Omkafe Oro 1000g", "vk": 29.5, "kat": "Bohnen", "sku": "2005", "lager": 5, "sid": "e5b137c3-89e9-41bd-a0c4-a022e7ff7301", "mwst": 0.2},
+  {"name": "Omkafe Perla 1000g", "vk": 25.9, "kat": "Bohnen", "sku": "1008", "lager": 5, "sid": "25c89979-b01e-4d6f-a774-4e7268ef494a", "mwst": 0.2},
+  {"name": "Orange Seville Marmalade 340g", "vk": 5.9, "kat": "Dolce", "sku": "6319-1", "lager": 3, "sid": "551d512a-aad3-45bc-8c3b-4ece922b300c", "mwst": 0.2},
+  {"name": "Orangenmarmelade Seville 300g", "vk": 4.9, "kat": "Dolce", "sku": "6326", "lager": 3, "sid": "d3dd6d23-ed23-4f4d-9541-83d4b737f4f5", "mwst": 0.2},
+  {"name": "Orangenmarmelade mit Whiskey 300g", "vk": 4.9, "kat": "Dolce", "sku": "6319", "lager": 4, "sid": "a37ffd55-3c73-4e06-b2b0-37423a200b81", "mwst": 0.2},
+  {"name": "PPura Fusilli Urkorn", "vk": 3.5, "kat": "Pasta", "sku": "7640143670345", "lager": 5, "sid": "3538121f-f172-4b2a-b733-a3c200ece206", "mwst": 0.2},
+  {"name": "PPura Linguine Vollkorn", "vk": 2.5, "kat": "Pasta", "sku": "", "lager": 0, "sid": "0644dee3-c3ea-4243-b237-308e197fbb42", "mwst": 0.2},
+  {"name": "PPura Olivenöl Amalfi Zitrone 100ml", "vk": 5.0, "kat": "Öl", "sku": "7640143672387", "lager": 4, "sid": "5aa01904-ce95-49a5-b203-609d66fb00a4", "mwst": 0.2},
+  {"name": "PPura Olivenöl Mammas Chili 100ml", "vk": 5.0, "kat": "Öl", "sku": "7640143672363", "lager": 5, "sid": "2f394e93-4b5a-4d6c-a025-69e6e315ac8b", "mwst": 0.2},
+  {"name": "PPura Olivenöl Mammas Gemüse 100ml", "vk": 5.0, "kat": "Öl", "sku": "7640143672370", "lager": 0, "sid": "936335cc-a78f-467d-ad1f-ed9e5eb0f6fe", "mwst": 0.2},
+  {"name": "PPura Olivenöl Rosa Passione 100ml", "vk": 5.0, "kat": "Öl", "sku": "7640143672400", "lager": 4, "sid": "b23536cd-638a-46b9-b46b-4207e887e9e5", "mwst": 0.2},
+  {"name": "PPura Olivenöl Toskana Kräuter 100ml", "vk": 5.0, "kat": "Öl", "sku": "7640143672394", "lager": 1, "sid": "5a325983-5ae5-49bf-bed2-c4b17dd62e04", "mwst": 0.2},
+  {"name": "PPura Passata 700g", "vk": 1.99, "kat": "Sugo", "sku": "", "lager": 10, "sid": "82931856-1f4d-4587-b502-8546adad0154", "mwst": 0.2},
+  {"name": "PPura Penne Bio", "vk": 2.5, "kat": "Pasta", "sku": "7640143670147", "lager": 2, "sid": "55b8b037-5b27-4093-8519-e31e09f75469", "mwst": 0.2},
+  {"name": "PPura Pesto Artischocken Zitrone", "vk": 3.5, "kat": "Pesto", "sku": "6174", "lager": 0, "sid": "6bb1899d-4717-4373-9824-7683e14b13b2", "mwst": 0.2},
+  {"name": "PPura Pesto Gemüse Chilli", "vk": 3.5, "kat": "Pesto", "sku": "6047", "lager": 2, "sid": "1d5802dc-62b0-41bf-9c38-bd03178c147d", "mwst": 0.2},
+  {"name": "PPura Pesto Genovese Pinien", "vk": 3.5, "kat": "Pesto", "sku": "6173", "lager": 1, "sid": "6d2cd462-48cf-4819-83f5-919a0f2083a6", "mwst": 0.2},
+  {"name": "PPura Pesto Kichererbsen Zitrone", "vk": 3.5, "kat": "Pesto", "sku": "6045", "lager": 0, "sid": "d5bfff44-a517-44ba-80e9-99f3ba5d670d", "mwst": 0.2},
+  {"name": "PPura Pesto Limette Cashews", "vk": 3.5, "kat": "Pesto", "sku": "7640143671168", "lager": 0, "sid": "0009f836-8d21-4baa-8de8-cc17a3fa7ca8", "mwst": 0.2},
+  {"name": "PPura Pesto Pomodori", "vk": 3.5, "kat": "Pesto", "sku": "7640143671113", "lager": 2, "sid": "f8ef232d-6862-4786-9816-ec10a2afde72", "mwst": 0.2},
+  {"name": "PPura Pizza Sauce", "vk": 5.7, "kat": "Sugo", "sku": "7640143674336", "lager": 10, "sid": "97742976-5063-4075-9e8c-49d03ae4d6a0", "mwst": 0.2},
+  {"name": "PPura Spaghetti Urkorn", "vk": 2.5, "kat": "Pasta", "sku": "7640143670352", "lager": 0, "sid": "3f603fa9-0fe2-4518-b571-b61757a16337", "mwst": 0.2},
+  {"name": "PPura Sugo Basilico", "vk": 3.5, "kat": "Sugo", "sku": "7640143674121", "lager": 13, "sid": "c22286b5-f99a-4e02-ad68-7add3afcbb3b", "mwst": 0.2},
+  {"name": "PPura Sugo Bio Arrabbiata", "vk": 3.5, "kat": "Sugo", "sku": "7640143674091", "lager": 1, "sid": "fdb1edb0-c880-4dd5-8b64-1398671d6116", "mwst": 0.2},
+  {"name": "PPura Sugo Bio Mascarpone", "vk": 3.5, "kat": "Sugo", "sku": "6180", "lager": 0, "sid": "3de11f3e-2f37-4a6c-af4a-6ee7cb6e6aff", "mwst": 0.2},
+  {"name": "PPura Sugo Bio Paprika", "vk": 3.5, "kat": "Sugo", "sku": "7640143674077", "lager": 6, "sid": "ddde565b-ea11-4543-9c25-f930fb73221b", "mwst": 0.2},
+  {"name": "PPura Sugo Bio Parmigiana", "vk": 3.5, "kat": "Sugo", "sku": "6177", "lager": 0, "sid": "8d8fbdc3-1a39-4c33-96d6-edc3529e59ca", "mwst": 0.2},
+  {"name": "PPura Sugo Vegan Bolognese", "vk": 3.5, "kat": "Sugo", "sku": "", "lager": 0, "sid": "eb3ac113-0bc6-4c2a-9a86-379471af81d4", "mwst": 0.2},
+  {"name": "Parana Crema 60/40 1000g", "vk": 26.5, "kat": "Bohnen", "sku": "8025287122797", "lager": 0, "sid": "a10c19b9-f5e5-4b2a-bea7-48c6d8eff003", "mwst": 0.2},
+  {"name": "Parana DolceSweet 80/20 1000g", "vk": 26.5, "kat": "Bohnen", "sku": "0", "lager": 3, "sid": "2c0ca3ed-f889-4f08-94ad-03b7ac095887", "mwst": 0.2},
+  {"name": "Parana Espresso 70/30 1000g", "vk": 26.5, "kat": "Bohnen", "sku": "8025287122544", "lager": 19, "sid": "90d65a38-9efe-44bc-8840-93bdd6417e2d", "mwst": 0.2},
+  {"name": "Parmesan Reggiano 100g", "vk": 2.8, "kat": "Formaggio", "sku": "", "lager": 5, "sid": "8b54aad2-47fc-4fde-9f48-febe6d1f5bb9", "mwst": 0.1},
+  {"name": "Passata di Pomodoro 720g", "vk": 4.5, "kat": "Specials", "sku": "6066", "lager": 8, "sid": "71b3e2bd-fa89-4a92-8103-c5d80faf014e", "mwst": 0.2},
+  {"name": "Pasta Teller", "vk": 8.5, "kat": "02 Verkostung", "sku": "5015", "lager": 0, "sid": "249c3952-e187-4be1-8860-7d41ef0e973e", "mwst": 0.1},
+  {"name": "Pellini Cremoso #9", "vk": 14.9, "kat": "Bohnen", "sku": "8001685122416", "lager": 3, "sid": "362fffd7-6cd8-49fb-97c0-195924cc0034", "mwst": 0.2},
+  {"name": "Pellini Vivace #82", "vk": 12.9, "kat": "Bohnen", "sku": "8001685122423", "lager": 0, "sid": "0b2e5643-be04-400a-84ba-559e018f665d", "mwst": 0.2},
+  {"name": "Pistazien Creme", "vk": 7.9, "kat": "Sugo", "sku": "", "lager": 0, "sid": "da4f82b3-4ecc-4806-902c-2549c986217a", "mwst": 0.2},
+  {"name": "Pittnauer Blaufränkisch", "vk": 9.8, "kat": "03 Flaschen", "sku": "9120011730039", "lager": 0, "sid": "fbbba8d1-a8f5-4175-bc67-c98722f4c1c3", "mwst": 0.2},
+  {"name": "Pralinen Stange - Frohe Ostern", "vk": 8.2, "kat": "Dolce", "sku": "7868000927405-1", "lager": 0, "sid": "c960bc7f-f777-4ad5-9612-c0cc357ef6e6", "mwst": 0.2},
+  {"name": "ProbierSeidl Standard", "vk": 3.0, "kat": "01 Getränke", "sku": "5007", "lager": 84, "sid": "82518aa5-75b1-4fd8-bb99-6b7de0de175c", "mwst": 0.2},
+  {"name": "Prosecco Klassik", "vk": 4.5, "kat": "01 Getränke", "sku": "5018", "lager": 91, "sid": "a1953de8-3b78-424b-90b6-e5ad05952c37", "mwst": 0.2},
+  {"name": "Prosecco Rose", "vk": 4.8, "kat": "01 Getränke", "sku": "5017", "lager": 84, "sid": "730a4024-23e1-4937-9974-50993e259b7a", "mwst": 0.2},
+  {"name": "Retter BIO Elixier Ginger Ingwer 500ml", "vk": 16.9, "kat": "03 Flaschen", "sku": "", "lager": 3, "sid": "a67326fa-50ab-46b8-8dc9-aa0890ba27d9", "mwst": 0.1},
+  {"name": "Retter BIO Elixier Ginger Ingwer Shot", "vk": 4.4, "kat": "03 Flaschen", "sku": "", "lager": 12, "sid": "552683d9-aa7c-454f-ba1d-429056423498", "mwst": 0.1},
+  {"name": "Retter BIO Hampel-Pampelmuse pur 750 ml", "vk": 8.9, "kat": "03 Flaschen", "sku": "", "lager": 0, "sid": "b00293bd-da3d-4340-846b-e1f269092fe0", "mwst": 0.1},
+  {"name": "Riso Carnaroli 1kg", "vk": 8.9, "kat": "Specials", "sku": "6065", "lager": 14, "sid": "1e3efd43-aad6-45aa-b89f-5531e928fc19", "mwst": 0.2},
+  {"name": "Riso Carnaroli Classico", "vk": 8.9, "kat": "Pasta", "sku": "8052789950405", "lager": 10, "sid": "218d8abe-bb25-48f2-a41f-654142f818cc", "mwst": 0.2},
+  {"name": "Rummo Cannelloni all'Uovo #176", "vk": 5.5, "kat": "Pasta", "sku": "8008343221764", "lager": 0, "sid": "f20cc030-8da0-4360-b591-e54c08cc4a11", "mwst": 0.2},
+  {"name": "Rummo Casarecce #88", "vk": 2.5, "kat": "Pasta", "sku": "8008343200882", "lager": 16, "sid": "abf061bc-7202-4011-b4fc-b7bace4df78c", "mwst": 0.2},
+  {"name": "Rummo Elicoidali Integrali #49", "vk": 3.9, "kat": "Pasta", "sku": "8008343709491", "lager": 16, "sid": "7e90354b-3c96-4ed2-ab7a-b5e23f9ae109", "mwst": 0.2},
+  {"name": "Rummo Gnoccetti Sardi #63", "vk": 2.5, "kat": "Pasta", "sku": "8008343200639", "lager": 16, "sid": "dc38e49d-f53a-4362-80e1-5ebdd23df8f7", "mwst": 0.2},
+  {"name": "Rummo Gnocchi di Patate", "vk": 4.0, "kat": "Pasta", "sku": "8008343201179", "lager": 4, "sid": "fbbdfe50-b931-4068-a2b9-b661efa4da8e", "mwst": 0.2},
+  {"name": "Rummo Gnocchi di Patate - Glutenfrei", "vk": 5.5, "kat": "Pasta", "sku": "8008343801171", "lager": 1, "sid": "06eaeb16-f8b9-4303-bfad-2b78d14a3604", "mwst": 0.2},
+  {"name": "Rummo Maccheroncelli Rigati #7", "vk": 2.5, "kat": "Pasta", "sku": "8008343200073", "lager": 16, "sid": "f62e3f66-5ad7-4f3f-834d-4d75c820d5af", "mwst": 0.2},
+  {"name": "Rummo Pasta Bucatini #6", "vk": 2.5, "kat": "Pasta", "sku": "8008343200066", "lager": 0, "sid": "96965af2-df26-44bf-9e08-820ee2704cd2", "mwst": 0.2},
+  {"name": "Rummo Pasta Conchiglie Rigate #42", "vk": 2.5, "kat": "Pasta", "sku": "8008343200424", "lager": 0, "sid": "7871b0cc-b8fb-4849-b285-2c06aed568be", "mwst": 0.2},
+  {"name": "Rummo Pasta Conchiglioni Rigati #147", "vk": 4.9, "kat": "Pasta", "sku": "8008343201476", "lager": 12, "sid": "8cc2c943-92d1-4ddc-8ae6-a630aef6f59a", "mwst": 0.2},
+  {"name": "Rummo Pasta Farfalle #85", "vk": 2.5, "kat": "Pasta", "sku": "8008343200851", "lager": 0, "sid": "3e2d60a5-5d77-42e8-8e89-96ab86131531", "mwst": 0.2},
+  {"name": "Rummo Pasta Fettucce #15", "vk": 2.5, "kat": "Pasta", "sku": "6206", "lager": 0, "sid": "306cbb4c-dd29-4864-b7e5-39a9ff315b44", "mwst": 0.2},
+  {"name": "Rummo Pasta Fusilli #48", "vk": 2.5, "kat": "Pasta", "sku": "8008343200486", "lager": 14, "sid": "a0a7be11-8687-4919-a084-9a1daacb4fa3", "mwst": 0.2},
+  {"name": "Rummo Pasta Gomiti Rigati #169", "vk": 2.5, "kat": "Pasta", "sku": "6207", "lager": 0, "sid": "88d88819-428b-4a0e-8729-9bae2a40a056", "mwst": 0.2},
+  {"name": "Rummo Pasta Lasagne #173", "vk": 4.9, "kat": "Pasta", "sku": "8008343201735", "lager": 10, "sid": "e99a7c25-8b06-44c1-9f4e-1ddcce1bd7c4", "mwst": 0.2},
+  {"name": "Rummo Pasta Linguine #13", "vk": 2.5, "kat": "Pasta", "sku": "8008343200134", "lager": 20, "sid": "482918df-23b1-41df-b8a6-08e40f053080", "mwst": 0.2},
+  {"name": "Rummo Pasta Orecciette #87", "vk": 4.9, "kat": "Pasta", "sku": "8008343200875", "lager": 12, "sid": "a990291c-e042-4027-b41f-4173dbf32378", "mwst": 0.2},
+  {"name": "Rummo Pasta Paccheri #111", "vk": 3.5, "kat": "Pasta", "sku": "8008343201117", "lager": 0, "sid": "cfd1b9a3-7d5d-4332-8f27-55a0028873fa", "mwst": 0.2},
+  {"name": "Rummo Pasta Penne Rigate #66", "vk": 3.0, "kat": "Pasta", "sku": "6203", "lager": 0, "sid": "c48731a9-722a-4759-8345-a1cc6cabdf2a", "mwst": 0.2},
+  {"name": "Rummo Pasta Riccioli #54", "vk": 2.5, "kat": "Pasta", "sku": "8008343200547", "lager": 15, "sid": "80b7d887-55d7-4531-a8d6-006c0deb341e", "mwst": 0.2},
+  {"name": "Rummo Pasta Rigatoni #50", "vk": 2.5, "kat": "Pasta", "sku": "8008343200509", "lager": 16, "sid": "64e79251-1b33-4a69-a23e-1d1b8dd7d19c", "mwst": 0.2},
+  {"name": "Rummo Pasta Spaghetti #3", "vk": 2.5, "kat": "Pasta", "sku": "6196", "lager": 46, "sid": "cc44c4c7-89ab-4d9d-8b93-be0b63d38ee6", "mwst": 0.2},
+  {"name": "Rummo Pasta Spaghetti #5", "vk": 2.5, "kat": "Pasta", "sku": "8008343200059", "lager": 42, "sid": "68619fb1-9f08-497c-b9cf-456ad16f4f89", "mwst": 0.2},
+  {"name": "Rummo Pasta Tagliatelle #107", "vk": 4.5, "kat": "Pasta", "sku": "8008343201070", "lager": 11, "sid": "57ca5bd9-3652-49d3-89f4-cfac3f55d247", "mwst": 0.2},
+  {"name": "Rummo Pasta Zita Tagliati #36", "vk": 2.5, "kat": "Pasta", "sku": "8008343200363", "lager": 16, "sid": "6a761b4f-647a-4901-bc7c-a6afdcce4fd7", "mwst": 0.2},
+  {"name": "Rummo Pasta Zite #10", "vk": 4.0, "kat": "Pasta", "sku": "6195", "lager": 0, "sid": "811b50ec-e14a-4007-b6d6-1f6904ee7427", "mwst": 0.2},
+  {"name": "Rummo Radiatori #137", "vk": 2.5, "kat": "Pasta", "sku": "8008343201377", "lager": 16, "sid": "cd1b1a1c-96c1-4c64-9678-c045b6f01fe0", "mwst": 0.2},
+  {"name": "Rummo Ragu alla Bolognese 340g", "vk": 4.9, "kat": "Sugo", "sku": "8008343299664", "lager": 8, "sid": "622cd015-650b-452c-b92d-e76d7017a871", "mwst": 0.2},
+  {"name": "Rummo Spaghettini #2", "vk": 2.5, "kat": "Pasta", "sku": "8008343200028", "lager": 24, "sid": "9790968c-7cc7-4e83-95d1-87c74de012f6", "mwst": 0.2},
+  {"name": "Rummo Sugo al Basilico 340g", "vk": 3.9, "kat": "Sugo", "sku": "6181", "lager": 14, "sid": "dc79e6b1-6772-469a-a0d2-d9722d649f03", "mwst": 0.2},
+  {"name": "Salami Fenchel 100g", "vk": 3.6, "kat": "Salami", "sku": "", "lager": 2, "sid": "74d7581e-32e4-458d-a8ad-1b4f27c1b7d8", "mwst": 0.2},
+  {"name": "Salami Klassik Schwein 100g", "vk": 3.6, "kat": "Salami", "sku": "", "lager": 2, "sid": "2147a5cc-19df-4166-aa53-d600b8693118", "mwst": 0.2},
+  {"name": "Salami Trüffel 100g", "vk": 5.0, "kat": "Salami", "sku": "", "lager": 2, "sid": "0d0c95ca-82db-4fcb-94a9-cfffe2cc7de7", "mwst": 0.2},
+  {"name": "Salsa Tartufata 130g", "vk": 9.9, "kat": "Pesto", "sku": "", "lager": 0, "sid": "3c1f8d13-05c8-441b-8eb4-7aea0653a770", "mwst": 0.2},
+  {"name": "SanPelegrino Limo", "vk": 3.0, "kat": "01 Getränke", "sku": "5011", "lager": 0, "sid": "0f4ac7aa-6747-40c2-b219-6f4751877bbb", "mwst": 0.2},
+  {"name": "Sapori Amaretti Soft", "vk": 3.9, "kat": "Dolce", "sku": "", "lager": 0, "sid": "acb6f307-5885-4fb3-93e5-a459784e6d63", "mwst": 0.2},
+  {"name": "Sapori Cantuccini", "vk": 3.9, "kat": "Dolce", "sku": "", "lager": 0, "sid": "5680b920-0f8c-4385-9dc0-c8f94a256ff8", "mwst": 0.2},
+  {"name": "Schenkel Anchovis in Olivenöl 105g", "vk": 4.8, "kat": "Antipasti", "sku": "9001383003092-1", "lager": 0, "sid": "961c3ab0-2dc6-4808-bf08-437134d55103", "mwst": 0.2},
+  {"name": "Schenkel Anchovis mit Kapern 105g", "vk": 4.8, "kat": "Antipasti", "sku": "9001383003092", "lager": 2, "sid": "59ef13be-eda0-4913-af15-b13a0a27ead2", "mwst": 0.2},
+  {"name": "SingleTasting", "vk": 3.5, "kat": "02 Verkostung", "sku": "5012", "lager": -5, "sid": "36bff3e0-f546-4e7f-835a-c9e166558185", "mwst": 0.1},
+  {"name": "Son Valls Mallorca Olivenöl 500ml", "vk": 16.5, "kat": "Öl", "sku": "9120086320029", "lager": 6, "sid": "9589b008-931d-4efd-b676-c8f0f1dac0d5", "mwst": 0.2},
+  {"name": "Stierschneider Kirchensteig GV", "vk": 12.9, "kat": "03 Flaschen", "sku": "", "lager": 0, "sid": "a267bbd6-d040-4b35-b6a8-3b39c144e096", "mwst": 0.2},
+  {"name": "Stoppel", "vk": 12.0, "kat": "03 Flaschen", "sku": "", "lager": 100, "sid": "9c8efe5d-cc10-4c90-b055-06eca19cd886", "mwst": 0.2},
+  {"name": "Sugo al tartufo", "vk": 6.5, "kat": "Sugo", "sku": "", "lager": 0, "sid": "41da6570-0b8b-417b-8d48-86b63b073c98", "mwst": 0.2},
+  {"name": "Tarallini Original Pugliesi 400g", "vk": 6.6, "kat": "Antipasti", "sku": "8033540373091", "lager": -2, "sid": "cd5282a8-38f8-45bb-942d-81b86da8aec9", "mwst": 0.2},
+  {"name": "Tartufino Mix 150g", "vk": 15.9, "kat": "Dolce", "sku": "6044", "lager": 16, "sid": "cfd12d3d-faac-4bd2-83d6-da283993847a", "mwst": 0.2},
+  {"name": "Tartufo Dolce Single", "vk": 1.0, "kat": "02 Verkostung", "sku": "5005", "lager": -7, "sid": "8560aff0-92a2-475d-9535-82fe2f8428ed", "mwst": 0.1},
+  {"name": "Tartufo Pistacchio", "vk": 16.9, "kat": "Dolce", "sku": "6160", "lager": 30, "sid": "61a40893-4552-4384-b212-e95cfd895c32", "mwst": 0.2},
+  {"name": "Tito Kaminwurzn Mild", "vk": 4.4, "kat": "Salami", "sku": "1234567", "lager": 5, "sid": "0eb7e86e-6328-40e3-af66-72fa545258d4", "mwst": 0.2},
+  {"name": "Tito Pancetta Affumiciata Bauchspeck", "vk": 5.5, "kat": "Salami", "sku": "2500120003526", "lager": 0, "sid": "f3d71c71-fc4a-498e-9c16-fafabf35356b", "mwst": 0.2},
+  {"name": "Tito Salami Fenchel 500g", "vk": 18.9, "kat": "Salami", "sku": "123456-1", "lager": 0, "sid": "d003d88d-a96f-44fa-9f79-39605d73e331", "mwst": 0.2},
+  {"name": "Tito Salami Klassik 500g", "vk": 18.9, "kat": "Salami", "sku": "123456-1-1-1", "lager": 0, "sid": "af0ab19f-e94b-40fa-bdc8-03aef5d0ffb8", "mwst": 0.2},
+  {"name": "Tito Salami Knoblauch 500g", "vk": 18.9, "kat": "Salami", "sku": "123456-1-1", "lager": -1, "sid": "7a3a6f89-c03f-4860-97b1-badaaefbfb34", "mwst": 0.2},
+  {"name": "Tito Salami Trüffel 200g", "vk": 8.9, "kat": "Salami", "sku": "123456", "lager": 1, "sid": "d59649bc-7b7a-4aee-8003-7ad230265e68", "mwst": 0.2},
+  {"name": "Tito Trüffelkäse 600g", "vk": 20.4, "kat": "Formaggio", "sku": "2502180005908", "lager": 3, "sid": "4135cb4e-a4e1-4e90-8611-7ea9c33a1786", "mwst": 0.1},
+  {"name": "Trüffelöl 100ml Elle esse", "vk": 11.9, "kat": "Öl", "sku": "8008348001804", "lager": 0, "sid": "5201ed69-b8de-4772-b30f-56843fd190d9", "mwst": 0.2},
+  {"name": "Vergnano Espresso 1000g", "vk": 23.9, "kat": "Bohnen", "sku": "8001800000131", "lager": 1, "sid": "bef761ef-b666-4a1c-ba21-43394bed322f", "mwst": 0.2},
+  {"name": "Vergnano Gran Aroma 1000g", "vk": 22.9, "kat": "Bohnen", "sku": "8001800000094", "lager": 0, "sid": "5a36f71a-353b-4783-b68c-1be00cb899ba", "mwst": 0.2},
+  {"name": "Vietnam Kaffeekocher", "vk": 15.0, "kat": "Dolce", "sku": "6167", "lager": 0, "sid": "ba009237-c2c2-4798-bb4c-beafdff9a71c", "mwst": 0.2},
+  {"name": "WoldoClean Entkalker 750ml", "vk": 9.9, "kat": "Zubehör", "sku": "6026", "lager": 0, "sid": "74a1b78d-102b-4a7c-83bf-e2e134e41575", "mwst": 0.2}
+];
+
+// ── localStorage cache ──────────────────────────────────────────────────
+const STORE = 'am_lager_v2';
 function loadCache() { try { return JSON.parse(localStorage.getItem(STORE)||'{}'); } catch { return {}; } }
 function saveCache(c) { try { localStorage.setItem(STORE, JSON.stringify(c)); } catch {} }
 
-// ── Utilities ─────────────────────────────────────────────────────────────────
+// ── Utilities ───────────────────────────────────────────────────────────
 function esc(s) {
-  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 let _toid;
 function debounce(fn, ms) {
   return (...a) => { clearTimeout(_toid); _toid = setTimeout(() => fn(...a), ms); };
 }
 
-// Apply cache on startup
+// ── State ───────────────────────────────────────────────────────────────
 const _cache = loadCache();
 let products = BASE.map(p => {
   const c = _cache[p.sid];
@@ -136,7 +343,7 @@ let products = BASE.map(p => {
 });
 let newP = [], aCat = '', eData = null;
 
-// ── Notion API helper with timeout/abort ────────────────────────────────────
+// ── Notion API helper ─────────────────────────────────────────────────
 async function api(action, data = {}) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), 10000);
@@ -158,138 +365,135 @@ async function api(action, data = {}) {
   }
 }
 
-// ── Render ──────────────────────────────────────────────────────────────────
+// ── Render ──────────────────────────────────────────────────────────────
 const sc = n => n > 5 ? 'sok' : n > 0 ? 'slow' : 'sno';
 
 function render() {
-  const q = document.getElementById(\'si\').value.trim().toLowerCase();
+  const q = document.getElementById('si').value.trim().toLowerCase();
   let list;
-  if (aCat === \'__new__\') {
+  if (aCat === '__new__') {
     list = newP;
   } else {
     list = [...products, ...newP].filter(p => {
       const mc = !aCat || p.kat === aCat;
-      const mq = !q || p.name.toLowerCase().includes(q) || (p.sku || \'\').toLowerCase().includes(q);
+      const mq = !q || p.name.toLowerCase().includes(q) || (p.sku || '').toLowerCase().includes(q);
       return mc && mq;
     });
   }
-  list.sort((a, b) => a.name.localeCompare(b.name, \'de\'));
-  document.getElementById(\'cnt\').textContent = list.length + \' Produkte\';
+  list.sort((a, b) => a.name.localeCompare(b.name, 'de'));
+  document.getElementById('cnt').textContent = list.length + ' Produkte';
   if (!list.length) {
-    const lb = q ? `\"${esc(q)}\"` : 'dieser Auswahl';
+    const lb = q ? '"' + esc(q) + '"' : 'dieser Auswahl';
     document.getElementById('grid').innerHTML = `<div class="empty"><div class="ico">🔍</div><div>Kein Produkt für ${lb} gefunden.</div><button class="nb" onclick="openCreate(document.getElementById('si').value)">+ In Notion anlegen</button></div>`;
     return;
   }
   document.getElementById('grid').innerHTML = list.map(p => {
     const col = CC[p.kat] || '#f0f0f0';
     const nt = p._new ? '<span class="ntag">NEU</span>' : '';
-    const sk = p.sku ? `<div class="csku">SKU: ${esc(p.sku)}</div>` : '';
-    return `<div class="card" data-sid="${p.sid}" data-new="${p._new}" onclick="openEdit(this)"><div><span class="badge" style="background:${col}">${esc(p.kat) || '—'}</span>${nt}</div><div class="cname">${esc(p.name)}</div><div class="crow"><span class="price">${p.vk ? '€ ' + p.vk.toFixed(2) : '—'}</span><span class="stk ${sc(p.lager)}" title="Lagerstand antippen zum Ändern" onclick="lagerTap(event,'${p.sid}','${p._new}')">📦 ${p.lager}</span></div>${sk}</div>`;
+    const sk = p.sku ? '<div class="csku">SKU: ' + esc(p.sku) + '</div>' : '';
+    return `<div class="card" data-sid="${p.sid}" data-new="${p._new || ''}" onclick="openEdit(this)"><div><span class="badge" style="background:${col}">${esc(p.kat) || '—'}</span>${nt}</div><div class="cname">${esc(p.name)}</div><div class="crow"><span class="price">${p.vk ? '€ ' + p.vk.toFixed(2) : '—'}</span><span class="stk ${sc(p.lager)}" title="Lagerstand antippen zum Ändern" onclick="lagerTap(event,'${p.sid}',${p._new ? 1 : 0})">📦 ${p.lager}</span></div>${sk}</div>`;
   }).join('');
 }
 
 function pickCat(el, c) {
-  document.querySelectorAll(\'.chip\').forEach(x => x.classList.remove(\'on\'));
-  el.classList.add(\'on\'); aCat = c; render();
+  document.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+  el.classList.add('on'); aCat = c; render();
 }
-document.getElementById(\'si\').addEventListener(\'input\', debounce(render, 150));
+document.getElementById('si').addEventListener('input', debounce(render, 150));
 
-// ── Modal ───────────────────────────────────────────────────────────────────
-function openCreate(pf = \'\') {
+// ── Modal ───────────────────────────────────────────────────────────────
+function openCreate(pf = '') {
   eData = null;
-  document.getElementById(\'mtt\').firstChild.textContent = \'Neues Produkt \';
-  document.getElementById(\'sb\').textContent = \'✓ In Notion anlegen\';
-  document.querySelector(\'form\').reset();
-  document.getElementById(\'fn\').value = pf || \'\';
-  document.getElementById(\'fm\').value = \'0.2\';
-  document.getElementById(\'fl\').value = \'0\';
-  document.getElementById(\'ekh\').style.display = \'block\';
-  document.getElementById(\'ov\').classList.add(\'open\');
-  setTimeout(() => document.getElementById(\'fn\').focus(), 300);
+  document.getElementById('mtt').firstChild.textContent = 'Neues Produkt  ';
+  document.getElementById('sb').textContent = '✓ In Notion anlegen';
+  document.querySelector('form').reset();
+  document.getElementById('fn').value = pf || '';
+  document.getElementById('fm').value = '0.2';
+  document.getElementById('fl').value = '0';
+  document.getElementById('ekh').style.display = 'block';
+  document.getElementById('ov').classList.add('open');
+  setTimeout(() => document.getElementById('fn').focus(), 300);
 }
 
 function openEdit(el) {
   const sid = el.dataset.sid;
-  const isN = el.dataset.new === \'true\';
+  const isN = el.dataset.new === 'true' || el.dataset.new === '1';
   const p = (isN ? newP : products).find(x => x.sid === sid);
   if (!p) return;
   eData = p;
-  document.getElementById(\'mtt\').firstChild.textContent = \'Bearbeiten \';
-  document.getElementById(\'sb\').textContent = \'✓ Speichern\';
-  document.getElementById(\'fn\').value = p.name;
-  document.getElementById(\'fk\').value = p.kat || \'\';
-  document.getElementById(\'fv\').value = p.vk || \'\';
-  document.getElementById(\'fe\').value = p.ek || \'\';
-  document.getElementById(\'fl\').value = p.lager ?? 0;
-  document.getElementById(\'fm\').value = String(p.mwst ?? 0.2);
-  document.getElementById(\'fs\').value = p.sku || \'\';
-  document.getElementById(\'ekh\').style.display = p.ek ? \'none\' : \'block\';
-  document.getElementById(\'ov\').classList.add(\'open\');
+  document.getElementById('mtt').firstChild.textContent = 'Bearbeiten  ';
+  document.getElementById('sb').textContent = '✓ Speichern';
+  document.getElementById('fn').value = p.name;
+  document.getElementById('fk').value = p.kat || '';
+  document.getElementById('fv').value = p.vk || '';
+  document.getElementById('fe').value = p.ek || '';
+  document.getElementById('fl').value = p.lager ?? 0;
+  document.getElementById('fm').value = String(p.mwst ?? 0.2);
+  document.getElementById('fs').value = p.sku || '';
+  document.getElementById('ekh').style.display = p.ek ? 'none' : 'block';
+  document.getElementById('ov').classList.add('open');
 }
 
-function closeModal() { document.getElementById(\'ov\').classList.remove(\'open\'); }
+function closeModal() { document.getElementById('ov').classList.remove('open'); }
 
-// ── Save (create / edit) ────────────────────────────────────────────────────
 async function saveP(e) {
   e.preventDefault();
-  const btn = document.getElementById(\'sb\');
-  btn.disabled = true; btn.innerHTML = \'<span class="sp"></span> Speichert…\';
-  const name = document.getElementById(\'fn\').value.trim();
-  const kat  = document.getElementById(\'fk\').value;
-  const vk   = parseFloat(document.getElementById(\'fv\').value) || null;
-  const ek   = parseFloat(document.getElementById(\'fe\').value) || null;
-  const lager = parseInt(document.getElementById(\'fl\').value) || 0;
-  const mwst = parseFloat(document.getElementById(\'fm\').value);
-  const sku  = document.getElementById(\'fs\').value.trim();
-  const props = { Artikelname: name, Status: \'Aktiv\', Lagerstand: lager, \'MwSt %\': mwst };
+  const btn = document.getElementById('sb');
+  btn.disabled = true; btn.innerHTML = '<span class="sp"></span> Speichert…';
+  const name = document.getElementById('fn').value.trim();
+  const kat  = document.getElementById('fk').value;
+  const vk   = parseFloat(document.getElementById('fv').value) || null;
+  const ek   = parseFloat(document.getElementById('fe').value) || null;
+  const lager = parseInt(document.getElementById('fl').value) || 0;
+  const mwst = parseFloat(document.getElementById('fm').value);
+  const sku  = document.getElementById('fs').value.trim();
+  const props = { Artikelname: name, Status: 'Aktiv', Lagerstand: lager, 'MwSt %': mwst };
   if (kat) props.Kategorie = kat;
-  if (vk !== null) props[\'VK Preis\'] = vk;
-  if (ek !== null) props[\'EK Preis\'] = ek;
+  if (vk !== null) props['VK Preis'] = vk;
+  if (ek !== null) props['EK Preis'] = ek;
   if (sku) { props.SKU = sku; props.Barcode = sku; }
   try {
     if (eData) {
-      props.Quelle = eData._new ? \'Manuell\' : \'Sumup\';
-      // Get Notion page ID
+      props.Quelle = eData._new ? 'Manuell' : 'Sumup';
       let nid = eData.nid;
-      if (!nid && eData._new) nid = eData.sid; // new products: sid IS notionId
+      if (!nid && eData._new) nid = eData.sid;
       if (!nid) {
-        const { results } = await api(\'search\', { query: eData.name });
+        const { results } = await api('search', { query: eData.name });
         const m = results.find(r => r.sumupId === eData.sid) || results[0];
         if (m) { nid = m.id; eData.nid = m.id; const c = loadCache(); c[eData.sid] = { lager: eData.lager, nid }; saveCache(c); }
       }
-      if (nid) await api(\'update\', { id: nid, properties: props });
+      if (nid) await api('update', { id: nid, properties: props });
       Object.assign(eData, { name, kat, vk: vk ?? eData.vk, ek: ek ?? 0, lager, mwst, sku });
-      showToast(\'✅ Gespeichert\');
+      showToast('✅ Gespeichert');
     } else {
-      props.Quelle = \'Manuell\';
-      const res = await api(\'create\', { properties: props });
+      props.Quelle = 'Manuell';
+      const res = await api('create', { properties: props });
       newP.push({ name, kat, vk: vk ?? 0, ek: ek ?? 0, lager, mwst, sku, sid: res.id, _new: true, nid: res.id });
-      showToast(\'✅ In Notion angelegt!\');
+      showToast('✅ In Notion angelegt!');
     }
     render(); closeModal();
   } catch (err) {
     console.error(err);
-    showToast(\'❌ Fehler: \' + (err.message || String(err)), 5000);
+    showToast('❌ Fehler: ' + (err.message || String(err)), 5000);
   } finally {
     btn.disabled = false;
-    btn.textContent = eData ? \'✓ Speichern\' : \'✓ In Notion anlegen\';
+    btn.textContent = eData ? '✓ Speichern' : '✓ In Notion anlegen';
   }
 }
 
-// ── Sync von Notion (1 API-Call für alle 197 Produkte!) ─────────────────────
+// ── Sync von Notion (1 API-Call für alle 197 Produkte!) ────────────────
 async function syncNotion(silent = false) {
-  const btn = document.getElementById(\'syncBtn\');
-  const prog = document.getElementById(\'sprogress\');
-  const bar  = document.getElementById(\'sprogressBar\');
+  const btn = document.getElementById('syncBtn');
+  const prog = document.getElementById('sprogress');
+  const bar  = document.getElementById('sprogressBar');
   btn.disabled = true;
-  if (!silent) { btn.textContent = \'⏳ Laden…\'; prog.style.display = \'block\'; bar.style.width = \'30%\'; }
+  if (!silent) { btn.textContent = '⏳ Laden…'; prog.style.display = 'block'; bar.style.width = '30%'; }
   try {
-    const { results } = await api(\'queryAll\');
+    const { results } = await api('queryAll');
     const cache = loadCache();
     let updated = 0;
     results.forEach(r => {
       if (!r.id) return;
-      // Match by Sumup ID first (most accurate), then by name
       const p = products.find(x => x.sid === r.sumupId) ||
                 products.find(x => x.name.toLowerCase().trim() === r.name.toLowerCase().trim());
       if (p) {
@@ -303,20 +507,20 @@ async function syncNotion(silent = false) {
     render();
     if (!silent) showToast(`✅ Sync fertig — ${updated} Produkte aktualisiert`);
   } catch (err) {
-    if (!silent) showToast(\'❌ Sync-Fehler: \' + err.message, 5000);
-    console.error(\'sync error\', err);
+    if (!silent) showToast('❌ Sync-Fehler: ' + err.message, 5000);
+    console.error('sync error', err);
   } finally {
-    btn.disabled = false; btn.textContent = \'🔄 Sync\';
-    prog.style.display = \'none\'; bar.style.width = \'0%\';
+    btn.disabled = false; btn.textContent = '🔄 Sync';
+    prog.style.display = 'none'; bar.style.width = '0%';
   }
 }
 
-// ── Inline Lagerstand-Update ────────────────────────────────────────────────
+// ── Inline Lagerstand-Update ───────────────────────────────────────────
 async function lagerTap(e, sid, isNew) {
   e.stopPropagation();
   const span = e.currentTarget;
   if (span.querySelector('input')) return;
-  const isNewParsed = isNew === true || isNew === 'true' || isNew === 1 || isNew === '1';
+  const isNewParsed = isNew === true || isNew === 'true' || isNew === 1;
   const p = (isNewParsed ? newP : products).find(x => x.sid === sid);
   if (!p) return;
   const old = p.lager;
@@ -329,12 +533,11 @@ async function lagerTap(e, sid, isNew) {
     const nv = parseInt(inp.value);
     if (isNaN(nv) || nv === old) { restore(old); return; }
     span.innerHTML = '<span class="sp" style="width:10px;height:10px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;display:inline-block;animation:spin .7s linear infinite"></span>';
-    // Resolve Notion page ID
     let nid = p.nid;
     if (!nid && isNewParsed) nid = p.sid;
     if (!nid) {
       try {
-        const { results } = await api('search', { query: esc(p.name) });
+        const { results } = await api('search', { query: p.name });
         const m = results.find(r => r.sumupId === p.sid) || results.find(r => r.name.toLowerCase() === p.name.toLowerCase());
         if (m) { nid = m.id; p.nid = m.id; }
       } catch (ex) { console.error('search', ex); }
@@ -344,7 +547,7 @@ async function lagerTap(e, sid, isNew) {
         await api('update', { id: nid, properties: { Lagerstand: nv } });
         p.lager = nv;
         const c = loadCache(); c[p.sid] = { lager: nv, nid }; saveCache(c);
-        showToast(`✅ ${esc(p.name)}: Lager → ${nv}`);
+        showToast('✅ ' + (p.name || 'Produkt') + ': Lager → ' + nv);
       } catch (ex) {
         showToast('❌ Fehler beim Speichern', 4000); console.error(ex);
       }
@@ -353,7 +556,7 @@ async function lagerTap(e, sid, isNew) {
     }
     restore(p.lager);
   }
-  function restore(v) { span.className = `stk ${sc(v)}`; span.innerHTML = `📦 ${v}`; }
+  function restore(v) { span.className = `stk ${sc(v)}`; span.innerHTML = '📦 ' + v; }
   inp.addEventListener('blur', () => setTimeout(commit, 120));
   inp.addEventListener('keydown', e2 => {
     if (e2.key === 'Enter') { e2.preventDefault(); inp.blur(); }
@@ -361,17 +564,16 @@ async function lagerTap(e, sid, isNew) {
   });
 }
 
-// ── Toast ───────────────────────────────────────────────────────────────────
+// ── Toast ───────────────────────────────────────────────────────────────
 function showToast(msg, dur = 2800) {
-  const t = document.getElementById(\'toast\');
-  t.textContent = msg; t.classList.add(\'show\');
-  setTimeout(() => t.classList.remove(\'show\'), dur);
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
 }
 
-// ── Init ─────────────────────────────────────────────────────────────────────
+// ── Init ──────────────────────────────────────────────────────────────
 render();
-// Auto-sync Lagerstände von Notion beim Start (silent = kein Toast)
-window.addEventListener(\'load\', () => setTimeout(() => syncNotion(true), 800));
+window.addEventListener('load', () => setTimeout(() => syncNotion(true), 800));
 </script>
 </body>
 </html>
