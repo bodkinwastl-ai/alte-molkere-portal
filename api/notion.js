@@ -43,6 +43,21 @@ function extractPage(p) {
   };
 }
 
+// Vercel sometimes delivers the body as a string — parse it safely
+async function parseBody(req) {
+  if (req.body && typeof req.body === 'object') return req.body;
+  if (typeof req.body === 'string') {
+    try { return JSON.parse(req.body); } catch { return {}; }
+  }
+  // Stream-based fallback (rare on Vercel but safe)
+  return new Promise((resolve) => {
+    let data = '';
+    req.on('data', chunk => { data += chunk; });
+    req.on('end', () => { try { resolve(JSON.parse(data || '{}')); } catch { resolve({}); } });
+    req.on('error', () => resolve({}));
+  });
+}
+
 module.exports = async function handler(req, res) {
   // CORS for local dev
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -55,7 +70,8 @@ module.exports = async function handler(req, res) {
   if (!token) return res.status(500).json({ error: 'NOTION_TOKEN environment variable not set' });
 
   const H = headers(token);
-  const { action, ...args } = req.body || {};
+  const body = await parseBody(req);
+  const { action, ...args } = body;
 
   try {
 
